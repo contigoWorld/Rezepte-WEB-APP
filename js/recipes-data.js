@@ -1,802 +1,5 @@
 /* Zutaten aller Rezepte für die Einkaufsliste (Stand 06.12.2026). */
 window.BOOK_RECIPES = {
- "farinata": {
-  "t": "Ligurische Farinata",
-  "base": 4,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Kichererbsenmehl",
-    "q": "125 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Olivenöl",
-    "q": "2–3 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Basilikum",
-    "q": "2 Hände voll",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Knoblauch",
-    "q": "1 Zehe",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   }
-  ]
- },
- "rote-bete-gulasch": {
-  "t": "Rote-Bete-Gulasch mit schwarzen Bohnen",
-  "base": 3,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Rote Bete",
-    "q": "4 Knollen",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Zwiebel",
-    "q": "2",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Schwarze Bohnen",
-    "q": "1 Glas (ca. 240 g)",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Tomatenmark",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Gemüsebrühe",
-    "q": "ca. 400 ml",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Balsamico, dunkel",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Thymian",
-    "q": "",
-    "c": "Obst & Gemüse",
-    "x": 1
-   }
-  ]
- },
- "parmigiana-beluga": {
-  "t": "Parmigiana mit Beluga-Linsen",
-  "base": 2,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Auberginen",
-    "q": "2",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Passierte Tomaten",
-    "q": "600 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Beluga-Linsen",
-    "q": "200 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Mozzarella",
-    "q": "150 g",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Parmesan",
-    "q": "etwas",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Knoblauch",
-    "q": "1 Zehe",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   }
-  ]
- },
- "kohlrabi-suesskartoffel-curry": {
-  "t": "Kohlrabi-Süßkartoffel-Curry mit Kichererbsen",
-  "base": 2,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Kohlrabi",
-    "q": "2–3",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Süßkartoffel",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Kichererbsen",
-    "q": "1 Dose (240 g)",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Zwiebel",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Knoblauch",
-    "q": "1–2 Zehe",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Spinat",
-    "q": "1 Handvoll",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Kokosmilch",
-    "q": "1 Dose",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Ingwer",
-    "q": "etwas",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Currypulver",
-    "q": "1½ TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Kurkuma",
-    "q": "½ TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Kreuzkümmel",
-    "q": "½ TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Chili",
-    "q": "",
-    "c": "Obst & Gemüse",
-    "x": 1
-   },
-   {
-    "n": "Reis oder Quinoa",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   }
-  ]
- },
- "linsen-dal": {
-  "t": "Rotes Linsen-Dal mit Zucchini",
-  "base": 3,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Rote Linsen",
-    "q": "240 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Zwiebel",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Knoblauch",
-    "q": "1–2 Zehe",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Ingwer",
-    "q": "1 Stück",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Zucchini",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Tomatenmark",
-    "q": "1–2 TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Kreuzkümmel",
-    "q": "1 TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Kurkuma",
-    "q": "1 TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Koriander, gemahlen",
-    "q": "½ TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Garam Masala",
-    "q": "½ TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Chili",
-    "q": "1 Prise",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   }
-  ]
- },
- "comfort-soup": {
-  "t": "Die Suppe der Hundertjährigen",
-  "base": 4,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Olivenöl",
-    "q": "2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Zwiebel",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Karotten",
-    "q": "2",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Sellerie",
-    "q": "2 Stangen",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Spitzkohl",
-    "q": "2–3 Handvoll",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Tomatenmark",
-    "q": "1 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Passierte Tomaten",
-    "q": "400 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Borlotti-Bohnen",
-    "q": "1 Glas",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Bianchi di Spagna",
-    "q": "1 Glas",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Gemüsebrühe",
-    "q": "1 l",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Parmesanrinde",
-    "q": "1 Stück",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Apfel- oder Rotweinessig",
-    "q": "1 Spritzer",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Petersilie",
-    "q": "nach Bedarf",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   }
-  ]
- },
- "quinoa-pfanne": {
-  "t": "Quinoa-Pfanne mit Spinat, Pilzen & pochiertem Ei",
-  "base": 4,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Quinoa",
-    "q": "250 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Zwiebel",
-    "q": "½",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Babyspinat",
-    "q": "100 g",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Champignons",
-    "q": "4–6",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Cashewkerne",
-    "q": "1 Handvoll",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Chiliflocken",
-    "q": "½ TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "nach Geschmack",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Eier",
-    "q": "4",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Essig",
-    "q": "1 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Wasser",
-    "q": "1 großer Topf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   }
-  ]
- },
- "ribollita": {
-  "t": "Ribollita 2.0 mit Sauerteig-Crunch",
-  "base": 3,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Rote Zwiebel",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Knoblauchzehe",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Aubergine",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Cocktailtomaten",
-    "q": "1 Handvoll",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Tomatenpassata",
-    "q": "600–800 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Weiße Bohnen",
-    "q": "1 Glas",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Frischer Spinat",
-    "q": "2 Handvoll",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "nach Geschmack",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Chili",
-    "q": "nach Geschmack",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Altes Sauerteigbrot",
-    "q": "2–3 Scheiben",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Olivenöl",
-    "q": "nach Bedarf",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz",
-    "q": "eine Prise",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   }
-  ]
- },
- "brombeer-rote-bete-drink": {
-  "t": "Brombeer-Rote-Bete-Drink",
-  "base": 1,
-  "label": "Portionen",
-  "items": [
-   {
-    "n": "Brombeeren",
-    "q": "180 g",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Banane",
-    "q": "1",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Rote Bete",
-    "q": "100 g",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Griechischer Joghurt",
-    "q": "100 g",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Pistazien",
-    "q": "nach Belieben",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Brombeeren",
-    "q": "nach Belieben",
-    "c": "Obst & Gemüse",
-    "x": 0
-   }
-  ]
- },
- "longevity-confection": {
-  "t": "NO. 01 Longevity Confection",
-  "base": null,
-  "label": null,
-  "items": [
-   {
-    "n": "Banane",
-    "q": "2",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Buchweizenflocken",
-    "q": "100 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Geschälte Hanfsamen",
-    "q": "3 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Dunkle Schokolade (85 %)",
-    "q": "100–150 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Kokosfett",
-    "q": "1 TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Gefriergetrocknete Himbeeren oder Erdbeeren",
-    "q": "etwas",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   }
-  ]
- },
- "granatapfel-tart": {
-  "t": "Granatapfel-Tarte ohne Backen",
-  "base": 8,
-  "label": "Stücke",
-  "items": [
-   {
-    "n": "Datteln",
-    "q": "180 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Mandeln oder Walnüsse",
-    "q": "150 g",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Mandelmus",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Salz",
-    "q": "1 Prise",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Quark",
-    "q": "250 g",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Mascarpone",
-    "q": "125 g",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Ahornsirup",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Vanilleextrakt",
-    "q": "1 TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Bio-Zitronenschale",
-    "q": "1 TL",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Granatapfelkerne",
-    "q": "200 g",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Granatapfelsaft",
-    "q": "100 ml",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Ahornsirup",
-    "q": "1–2 EL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   },
-   {
-    "n": "Zitronensaft",
-    "q": "1 TL",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Speisestärke",
-    "q": "1 TL",
-    "c": "Vorrat & Gewürze",
-    "x": 0
-   }
-  ]
- },
- "upside-down-kuchen": {
-  "t": "Upside-Down-Kuchen",
-  "base": 4,
-  "label": "Portionen",
-  "items": []
- },
- "omega-glow": {
-  "t": "Omega Glow",
-  "base": 4,
-  "label": "Portionen",
-  "items": []
- },
- "quia-pudding": {
-  "t": "Quia Pudding mit Beeren",
-  "base": 4,
-  "label": "Portionen",
-  "items": []
- },
- "amber-velvet": {
-  "t": "Amber Velvet",
-  "base": 4,
-  "label": "Portionen",
-  "items": []
- },
  "purpur-salat": {
   "t": "Purpur-Salat",
   "base": 4,
@@ -1765,6 +968,803 @@ window.BOOK_RECIPES = {
  },
  "ruby-silk": {
   "t": "Ruby & Silk",
+  "base": 4,
+  "label": "Portionen",
+  "items": []
+ },
+ "farinata": {
+  "t": "Ligurische Farinata",
+  "base": 4,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Kichererbsenmehl",
+    "q": "125 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Olivenöl",
+    "q": "2–3 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Basilikum",
+    "q": "2 Hände voll",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Knoblauch",
+    "q": "1 Zehe",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
+ },
+ "rote-bete-gulasch": {
+  "t": "Rote-Bete-Gulasch mit schwarzen Bohnen",
+  "base": 3,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Rote Bete",
+    "q": "4 Knollen",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Zwiebel",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Schwarze Bohnen",
+    "q": "1 Glas (ca. 240 g)",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Tomatenmark",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Gemüsebrühe",
+    "q": "ca. 400 ml",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Balsamico, dunkel",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Thymian",
+    "q": "",
+    "c": "Obst & Gemüse",
+    "x": 1
+   }
+  ]
+ },
+ "parmigiana-beluga": {
+  "t": "Parmigiana mit Beluga-Linsen",
+  "base": 2,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Auberginen",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Passierte Tomaten",
+    "q": "600 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Beluga-Linsen",
+    "q": "200 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Mozzarella",
+    "q": "150 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Parmesan",
+    "q": "etwas",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Knoblauch",
+    "q": "1 Zehe",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   }
+  ]
+ },
+ "kohlrabi-suesskartoffel-curry": {
+  "t": "Kohlrabi-Süßkartoffel-Curry mit Kichererbsen",
+  "base": 2,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Kohlrabi",
+    "q": "2–3",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Süßkartoffel",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Kichererbsen",
+    "q": "1 Dose (240 g)",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Zwiebel",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Knoblauch",
+    "q": "1–2 Zehe",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Spinat",
+    "q": "1 Handvoll",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Kokosmilch",
+    "q": "1 Dose",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Ingwer",
+    "q": "etwas",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Currypulver",
+    "q": "1½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kurkuma",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kreuzkümmel",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Chili",
+    "q": "",
+    "c": "Obst & Gemüse",
+    "x": 1
+   },
+   {
+    "n": "Reis oder Quinoa",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
+ },
+ "linsen-dal": {
+  "t": "Gelbes Linsen-Dal mit Zucchini",
+  "base": 3,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Gelbe Linsen",
+    "q": "240 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Zwiebel",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Knoblauch",
+    "q": "1–2 Zehe",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Ingwer",
+    "q": "1 Stück",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Zucchini",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Tomatenmark",
+    "q": "1–2 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kreuzkümmel",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kurkuma",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Koriander, gemahlen",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Garam Masala",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Chili",
+    "q": "1 Prise",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   }
+  ]
+ },
+ "comfort-soup": {
+  "t": "Die Suppe der Hundertjährigen",
+  "base": 4,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Olivenöl",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Zwiebel",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Karotten",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Sellerie",
+    "q": "2 Stangen",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Spitzkohl",
+    "q": "2–3 Handvoll",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Tomatenmark",
+    "q": "1 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Passierte Tomaten",
+    "q": "400 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Borlotti-Bohnen",
+    "q": "1 Glas",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Bianchi di Spagna",
+    "q": "1 Glas",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Gemüsebrühe",
+    "q": "1 l",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Parmesanrinde",
+    "q": "1 Stück",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Apfel- oder Rotweinessig",
+    "q": "1 Spritzer",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Petersilie",
+    "q": "nach Bedarf",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
+ },
+ "quinoa-pfanne": {
+  "t": "Quinoa-Pfanne mit Spinat, Pilzen & pochiertem Ei",
+  "base": 4,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Quinoa",
+    "q": "250 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Zwiebel",
+    "q": "½",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Babyspinat",
+    "q": "100 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Champignons",
+    "q": "4–6",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Cashewkerne",
+    "q": "1 Handvoll",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Chiliflocken",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "nach Geschmack",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Eier",
+    "q": "4",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Essig",
+    "q": "1 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Wasser",
+    "q": "1 großer Topf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
+ },
+ "ribollita": {
+  "t": "Ribollita 2.0 mit Sauerteig-Crunch",
+  "base": 3,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Rote Zwiebel",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Knoblauchzehe",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Aubergine",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Cocktailtomaten",
+    "q": "1 Handvoll",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Tomatenpassata",
+    "q": "600–800 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Weiße Bohnen",
+    "q": "1 Glas",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Frischer Spinat",
+    "q": "2 Handvoll",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "nach Geschmack",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Chili",
+    "q": "nach Geschmack",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Altes Sauerteigbrot",
+    "q": "2–3 Scheiben",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "nach Bedarf",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz",
+    "q": "eine Prise",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   }
+  ]
+ },
+ "brombeer-rote-bete-drink": {
+  "t": "Brombeer-Rote-Bete-Drink",
+  "base": 1,
+  "label": "Portionen",
+  "items": [
+   {
+    "n": "Brombeeren",
+    "q": "180 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Banane",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Rote Bete",
+    "q": "100 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Griechischer Joghurt",
+    "q": "100 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Pistazien",
+    "q": "nach Belieben",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Brombeeren",
+    "q": "nach Belieben",
+    "c": "Obst & Gemüse",
+    "x": 0
+   }
+  ]
+ },
+ "longevity-confection": {
+  "t": "NO. 01 Longevity Confection",
+  "base": null,
+  "label": null,
+  "items": [
+   {
+    "n": "Banane",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Buchweizenflocken",
+    "q": "100 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Geschälte Hanfsamen",
+    "q": "3 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Dunkle Schokolade (85 %)",
+    "q": "100–150 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kokosfett",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Gefriergetrocknete Himbeeren oder Erdbeeren",
+    "q": "etwas",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
+ },
+ "granatapfel-tart": {
+  "t": "Granatapfel-Tarte ohne Backen",
+  "base": 8,
+  "label": "Stücke",
+  "items": [
+   {
+    "n": "Datteln",
+    "q": "180 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Mandeln oder Walnüsse",
+    "q": "150 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Mandelmus",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz",
+    "q": "1 Prise",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Quark",
+    "q": "250 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Mascarpone",
+    "q": "125 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Vanilleextrakt",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Bio-Zitronenschale",
+    "q": "1 TL",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Granatapfelkerne",
+    "q": "200 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Granatapfelsaft",
+    "q": "100 ml",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Zitronensaft",
+    "q": "1 TL",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Speisestärke",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
+ },
+ "upside-down-kuchen": {
+  "t": "Upside-Down-Kuchen",
+  "base": 4,
+  "label": "Portionen",
+  "items": []
+ },
+ "omega-glow": {
+  "t": "Omega Glow",
+  "base": 4,
+  "label": "Portionen",
+  "items": []
+ },
+ "chia-pudding": {
+  "t": "Chia-Pudding mit Beeren",
+  "base": 4,
+  "label": "Portionen",
+  "items": []
+ },
+ "amber-velvet": {
+  "t": "Amber Velvet",
   "base": 4,
   "label": "Portionen",
   "items": []
