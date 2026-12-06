@@ -1543,3 +1543,12 @@ html:not([data-theme="dark"]) .halftitle__sub { color: var(--color-grey); }
 .bs__tag { grid-column: 2; font-family: var(--font-serif); font-style: italic; font-size: 18pt; line-height: 1.3; color: var(--color-sand); }
 html:not([data-theme="dark"]) .bs__tag { color: var(--color-mauve); }
 @media (max-width: 700px) { .bs__tag { font-size: 15pt; } }
+
+/* Vorwort-Portraits: Bild komplett sichtbar, ohne Auslauf, Glow, Schatten oder Korn */
+.blend--flat { filter: none; }
+.blend--flat::before, .blend--flat::after { display: none; }
+.blend--flat img { filter: none; -webkit-mask-image: none; mask-image: none; clip-path: none; }
+
+/* Longevity-Tipps: mehrere Absätze, "Aus der Küche" als zweite Zeile */
+.tip p + p { margin-top: .8rem; }
+.tip .tip__kitchen { display: block; margin-top: var(--space-3); }
