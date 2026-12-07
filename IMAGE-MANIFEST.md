@@ -2,7 +2,7 @@
 
 | Bild | Größe | Verwendet in |
 |---|---|---|
-| abschluss-terrasse.jpg | 372 KB | abschluss.html |
+| abschluss-danke.jpg | 155 KB | abschluss.html |
 | cover.jpg | 176 KB | index.html |
 | kapitel-1.jpg | 340 KB | kapitel-1.html |
 | kapitel-2.jpg | 408 KB | kapitel-2.html |
@@ -20,7 +20,7 @@
 | rezept-kohlrabi-suesskartoffel-curry.jpg | 326 KB | rezept-kohlrabi-suesskartoffel-curry.html |
 | rezept-ligurische-farinata.jpg | 281 KB | rezept-farinata.html |
 | rezept-linsen-dal.jpg | 397 KB | rezept-linsen-dal.html |
-| rezept-longevity-confection.jpg | 326 KB | rezept-longevity-confection.html |
+| rezept-longevity-confection-v2.jpg | 146 KB | rezept-longevity-confection.html |
 | rezept-ofen-rosenkohl.jpg | 537 KB | rezept-ofen-rosenkohl.html |
 | rezept-parmigiana-beluga.jpg | 273 KB | rezept-parmigiana-beluga.html |
 | rezept-purpur-salat.jpg | 420 KB | rezept-purpur-salat.html |
@@ -59,4 +59,4 @@
 | vorwort-garten.jpg | 503 KB | vorwort.html |
 | vorwort-kueche.jpg | 344 KB | vorwort.html |
 | wissen-koerper.jpg | 225 KB | wissen-koerper.html |
-| wissen-longevity.jpg | 491 KB | wissen-longevity.html |
+| wissen-longevity-v2.jpg | 237 KB | wissen-longevity.html |

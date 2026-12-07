@@ -1,5 +1,5 @@
 /* Service Worker: Offline-Modus. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261206-v71-rezepte';
+const VERSION = 'atelier-book-20261207-v72-texte';
 const CORE = [
  "./",
  "./index.html",
@@ -67,7 +67,7 @@ const CORE = [
  "./icons/icon-192.png",
  "./icons/icon-512.png",
  "./images/.DS_Store",
- "./images/abschluss-terrasse.jpg",
+ "./images/abschluss-danke.jpg",
  "./images/cover.jpg",
  "./images/kapitel-1.jpg",
  "./images/kapitel-2.jpg",
@@ -90,7 +90,7 @@ const CORE = [
  "./images/rezept-ligurische-farinata.jpg",
  "./images/rezept-linsen-dal.jpg",
  "./images/rezept-linsen-dal.png",
- "./images/rezept-longevity-confection.jpg",
+ "./images/rezept-longevity-confection-v2.jpg",
  "./images/rezept-ofen-rosenkohl.jpg",
  "./images/rezept-omega-glow.jpg",
  "./images/rezept-parmigiana-beluga.jpg",
@@ -136,7 +136,7 @@ const CORE = [
  "./images/vorwort-fenster.jpg",
  "./images/vorwort-garten.jpg",
  "./images/vorwort-kueche.jpg",
- "./images/wissen-longevity.jpg"
+ "./images/wissen-longevity-v2.jpg"
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

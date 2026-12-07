@@ -1557,3 +1557,14 @@ html:not([data-theme="dark"]) .bs__tag { color: var(--color-mauve); }
 .prep-time { text-align: right; }
 .prep-time__extra { display: block; }
 .prep-time__extra { white-space: normal; }
+
+/* Texte 07.12.2026: Vorratsliste, Danke-Portrait ohne weiche Raender */
+.pantry__sub { font-family: var(--font-sans); font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; margin: var(--space-3) 0 var(--space-1); opacity: .75; }
+.pantry__note { font-size: 11pt; line-height: 1.6; opacity: .8; margin-top: var(--space-2); }
+.pantry__rules { margin: 0 0 var(--space-3) 1.1rem; padding: 0; }
+.pantry__rules li { margin-bottom: .5rem; }
+.outro-fig--portrait img { object-fit: cover; object-position: 50% 18%; -webkit-mask-image: none; mask-image: none; }
+.outro-fig--portrait .outro-fig__grad { height: 52%; background: linear-gradient(to top, rgba(42,28,42,.92) 0%, rgba(42,28,42,.7) 45%, rgba(42,28,42,0) 100%); }
+@media (max-width: 900px) { .outro-fig--portrait img { aspect-ratio: 4 / 5; } }
+.outro-fig--portrait { position: relative; overflow: hidden; }
+.page-lead + .body-text { margin-top: var(--space-3); }
