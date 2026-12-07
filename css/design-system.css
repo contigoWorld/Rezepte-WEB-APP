@@ -14,7 +14,7 @@
 
   /* Typografie & Kontrast */
   --color-black:      #121212; /* Soft Black – Haupttext (niemals #000) */
-  --color-grey:       #7a7a7a; /* Mid Grey – Fließtext, Meta, Footer */
+  --color-grey:       #666666; /* Mid Grey – Fließtext, Meta, Footer */
   --color-plum:       #28111d; /* Deep Plum – Dark-Mode-Kapitel */
 
   /* Signature Color */
@@ -1568,3 +1568,114 @@ html:not([data-theme="dark"]) .bs__tag { color: var(--color-mauve); }
 @media (max-width: 900px) { .outro-fig--portrait img { aspect-ratio: 4 / 5; } }
 .outro-fig--portrait { position: relative; overflow: hidden; }
 .page-lead + .body-text { margin-top: var(--space-3); }
+
+/* Seite 5: Panorama mit klaren Kanten, Text beginnt unter dem Bild */
+.kn-hero.blend--flat { margin: 0 0 var(--space-4); border-radius: 8px; overflow: hidden; }
+.kn-hero.blend--flat img { border-radius: 8px; }
+/* Danke: breiter als zuvor, mehr Raum fuer das Portrait */
+@media (min-width: 901px) {
+  .page__inner.outro-wide { max-width: 1280px; }
+  .outro-wide .outro-grid { grid-template-columns: 1fr 1.25fr; column-gap: var(--space-5); }
+  .outro-wide .outro-fig { max-width: none; }
+  .outro-wide .outro-quote { padding-left: 0; }
+}
+@media (min-width: 901px) { .outro-wide .outro-quote { font-size: 26pt; } }
+
+/* ===== Akkordeon (Vorratsküche) ===== */
+.pantry-legend { margin-top: var(--space-4); padding: var(--space-2) var(--space-3); border: var(--hairline-width) solid var(--hairline-mauve); border-radius: 8px; display: flex; flex-wrap: wrap; gap: .4rem 2rem; align-items: center; font-size: 11.5pt; color: var(--color-grey); }
+.pantry-legend p { margin: 0; display: flex; align-items: center; gap: .55rem; }
+.pantry-legend__box { width: 1rem; height: 1rem; border: var(--hairline-width) solid var(--color-mauve); display: inline-block; flex: none; }
+.pantry-legend__link { margin-left: auto !important; }
+.acc { margin-top: var(--space-4); border-bottom: var(--hairline-width) solid var(--hairline-mauve); }
+.acc__item { border-top: var(--hairline-width) solid var(--hairline-mauve); }
+.acc__sum { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; }
+.acc__sum::-webkit-details-marker { display: none; }
+.acc__name { font-family: var(--font-serif); font-size: 24pt; line-height: 1.2; color: var(--color-black); transition: color .2s; }
+.acc__count { margin-left: auto; font-family: var(--font-sans); font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); white-space: nowrap; }
+.acc__chev { flex: none; width: .55rem; height: .55rem; border-right: 1.5px solid var(--color-mauve); border-bottom: 1.5px solid var(--color-mauve); transform: translateY(-.2rem) rotate(45deg); transition: transform .25s; }
+.acc__item[open] > .acc__sum .acc__chev { transform: translateY(.1rem) rotate(-135deg); }
+.acc__sum:hover .acc__name, .acc__sum:focus-visible .acc__name, .acc__item[open] .acc__name { color: var(--color-mauve); }
+.acc__sum:focus-visible { outline: 1px solid var(--color-mauve); outline-offset: 4px; }
+.acc__body { padding: 0 0 var(--space-4); }
+.acc__actions { margin-top: var(--space-3); }
+.acc__free { margin-top: var(--space-4); }
+.acc__freeh { font-family: var(--font-sans); font-weight: 500; font-size: 10pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.pitems { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--space-5); }
+.pitems li { display: flex; align-items: center; gap: .6rem; break-inside: avoid; }
+.pitems li .check { flex: 1; min-width: 0; }
+.pbtn { flex: none; display: inline-flex; align-items: center; gap: .35rem; font-family: var(--font-sans); font-weight: 500; font-size: 8pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-mauve); background: none; border: var(--hairline-width) solid var(--color-mauve); border-radius: 999px; padding: .25rem .7rem; cursor: pointer; transition: background .2s, color .2s; }
+.pbtn__plus { font-size: 11pt; line-height: 1; }
+.pbtn:hover, .pbtn:focus-visible { background: var(--color-mauve); color: var(--color-white); outline: none; }
+.pbtn.is-on { background: var(--color-mauve); color: var(--color-white); }
+.pbtn--demo { cursor: default; pointer-events: none; padding: .15rem .6rem; }
+.chip--small { font-size: 8pt; padding: .2rem .6rem; margin-left: auto; }
+.shoplist__group li { display: flex; align-items: center; gap: .6rem; }
+.shoplist__group li .check { flex: 1; }
+@media (max-width: 900px) {
+  .pitems { columns: 1; }
+  .acc__name { font-size: 20pt; }
+  .pantry-legend__link { margin-left: 0 !important; }
+}
+
+/* ===== Lexikon (Suche + Akkordeon) ===== */
+.lexsearch { margin-top: var(--space-4); max-width: 34rem; }
+.lexsearch__lab { display: block; font-family: var(--font-sans); font-weight: 500; font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); margin-bottom: .5rem; }
+.lexsearch__in { width: 100%; font: inherit; font-size: 14pt; padding: .7rem 1rem; color: var(--color-black); background: transparent; border: var(--hairline-width) solid var(--color-mauve); border-radius: 8px; }
+.lexsearch__in:focus { outline: 1px solid var(--color-mauve); outline-offset: 2px; }
+.lexsearch__none { margin-top: var(--space-2); color: var(--color-grey); }
+.lexi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-5); align-items: start; margin-top: var(--space-4); }
+.lexi__letter { font-family: var(--font-serif); font-size: 26pt; color: var(--color-sand); margin: var(--space-3) 0 .2rem; line-height: 1; }
+.lexi { border-top: var(--hairline-width) solid var(--hairline-mauve); }
+.lexi[hidden], .lexi__letter[hidden], .lexsearch__none[hidden] { display: none; }
+.lexi__sum { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 0; font-family: var(--font-serif); font-size: 19pt; line-height: 1.25; color: var(--color-black); }
+.lexi__sum::-webkit-details-marker { display: none; }
+.lexi__sum::after { content: "+"; flex: none; font-family: var(--font-sans); font-size: 14pt; color: var(--color-mauve); }
+.lexi[open] > .lexi__sum::after { content: "–"; }
+.lexi__sum:hover, .lexi__sum:focus-visible, .lexi[open] > .lexi__sum { color: var(--color-mauve); outline: none; }
+.lexi__def { font-size: 12.5pt; line-height: 1.75; color: var(--color-grey); margin: 0 0 var(--space-3); max-width: 52ch; }
+@media (max-width: 900px) { .lexi-grid { grid-template-columns: 1fr; } .lexi-col + .lexi-col .lexi__letter:first-child { margin-top: .2rem; } }
+.pbtn:not(.pbtn--demo) { min-width: 8.6rem; justify-content: center; }
+
+/* Haken sichtbar im Kästchen (Vorrat und Einkaufsliste), zusätzlich durchgestrichen */
+.check input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.6-6.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 80% 80%; background-position: center; background-repeat: no-repeat; }
+html[data-theme="dark"] .check input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.4l3 3 6.6-6.8' fill='none' stroke='%2328111d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* Lesbarkeit Hellmodus: Sandtoene nur im Dunkelmodus, im Hellmodus Mauve */
+html[data-theme="light"] .bs__num, html[data-theme="light"] .ritual-day__time, html[data-theme="light"] .lexi__letter { color: var(--color-mauve); }
+/* Danke: Zitat liegt im Bildfuss (dunkler Verlauf), daher in beiden Modi hell */
+.outro-fig--portrait .outro-fig__grad { height: 62%; }
+.outro-fig--portrait .outro-quote { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; margin: 0; max-width: none; white-space: normal; grid-column: auto; grid-row: auto; padding: 0 var(--space-3) var(--space-3); font-size: 18pt; line-height: 1.4; color: #f7f3f0; text-shadow: 0 2px 10px rgba(0,0,0,.55); }
+@media (min-width: 901px) { .outro-fig--portrait .outro-quote { font-size: 22pt; padding: 0 var(--space-4) var(--space-4); } }
+
+/* Danke: Zitat wieder unter dem Text (ausserhalb des Bildes), Farbe folgt dem Modus */
+.outro-fig--portrait .outro-fig__grad { display: none; }
+.outro-wide .outro-quote { position: static; color: var(--color-mauve); text-shadow: none; white-space: normal; padding: 0; margin: var(--space-3) 0 0; font-size: 24pt; line-height: 1.4; }
+@media (min-width: 901px) { .outro-wide .outro-quote { grid-column: 1; grid-row: 3; align-self: start; margin-top: 2rem; } }
+@media (max-width: 900px) { .outro-wide .outro-quote { font-size: 20pt; } }
+
+/* Favoriten: Entfernen-Button, kleinerer Abstand zur ersten Kapitelzeile */
+.recipe-list li { position: relative; }
+.fav-remove { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; z-index: 2; }
+.fav-remove[hidden] { display: none; }
+.is-favview .fav-mark { display: none; }
+.kn-section.is-first { margin-top: var(--space-2) !important; }
+@media (min-width: 901px) {
+  .outro-wide .outro-fig { grid-row: 2; height: 100%; }
+  .outro-wide .outro-quote { grid-column: 1 / span 2; grid-row: 3; font-size: 28pt; margin-top: 2.2rem; white-space: nowrap; }
+}
+
+/* Danke: Zitat direkt unter dem Slogan, endet auf Hoehe der Bildunterkante, ohne ins Bild zu laufen */
+@media (min-width: 901px) {
+  .outro-wide .outro-fig { grid-row: 2 / span 2; height: 100%; }
+  .outro-wide .outro-quote { grid-column: 1; grid-row: 3; align-self: end; margin: 1.2rem 0 0; font-size: 22pt; white-space: normal; }
+}
+/* Inhalt: Abstand zur ersten Kapitelzeile ca. 80 px */
+.kn-section.is-first { margin-top: 5rem !important; }
+@media (min-width: 901px) { .outro-wide .outro-fig { margin: 0; height: auto; align-self: stretch; } .outro-wide .outro-fig img { height: 100%; } }
+@media (min-width: 901px) { .outro-wide .outro-fig { margin-top: -2rem; height: calc(100% + 2rem); } }
+
+/* Anleitung: Ueberschrift auf Desktop in einer Zeile */
+@media (min-width: 1200px) { .page-title--oneline { font-size: 60px; white-space: nowrap; } }
+
+/* Startseite: Edition-Zeile 25 % groesser (jetzt 20px) */
+.cover__edition { font-size: 20px; }

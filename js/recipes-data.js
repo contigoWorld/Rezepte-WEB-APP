@@ -1081,7 +1081,7 @@ window.BOOK_RECIPES = {
     "x": 0
    },
    {
-    "n": "Tahini",
+    "n": "Tahin",
     "q": "1 EL",
     "c": "Vorrat & Gewürze",
     "x": 0

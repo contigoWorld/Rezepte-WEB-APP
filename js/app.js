@@ -126,9 +126,11 @@
   function initFav(rec) {
     var slug = rec.getAttribute('data-recipe');
     var btn = $('[data-action="fav"]', rec);
+    var flnk = $('[data-fav-link]', rec);
     if (!btn) { return; }
     function paint() {
       var on = favs().indexOf(slug) > -1;
+      if (flnk) { flnk.hidden = !on; }
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.innerHTML = (on ? ICON.heartFill : ICON.heart) + '<span>' + (on ? 'Favorit' : 'Merken') + '</span>';
     }
@@ -145,6 +147,9 @@
   var CATS = ['Obst & Gemüse', 'Frische & Kühlregal', 'Tiefkühl', 'Vorrat & Gewürze'];
   function shopSlugs() { try { return JSON.parse(get('shop') || '[]'); } catch (e) { return []; } }
   function saveShop(a) { set('shop', JSON.stringify(a)); }
+  /* Einzelne Zutaten aus der Vorratsküche: [{n: Name, c: Kategorie}] */
+  function shopExtras() { try { return JSON.parse(get('shopextra') || '[]'); } catch (e) { return []; } }
+  function saveExtras(a) { set('shopextra', JSON.stringify(a)); }
 
   function initShopButton(rec) {
     var slug = rec.getAttribute('data-recipe');
@@ -185,9 +190,12 @@
       slugs.forEach(function (s) {
         data[s].items.forEach(function (it) { entries.push({ name: it.n, cat: it.c, qty: it.q, f: factor(s), noqty: !!it.x }); });
       });
+      var ex = shopExtras();
+      ex.forEach(function (x) { entries.push({ name: x.n, cat: x.c, qty: '', f: 1, noqty: true }); });
+      var exNames = ex.map(function (x) { return x.n; });
       var agg = L.aggregate(entries);
       groups.innerHTML = '';
-      empty.hidden = slugs.length > 0;
+      empty.hidden = slugs.length > 0 || ex.length > 0;
       CATS.forEach(function (cat) {
         var list = agg.filter(function (x) { return x.cat === cat; });
         if (!list.length) { return; }
@@ -215,7 +223,15 @@
             sp.appendChild(document.createTextNode(' '));
             sp.appendChild(em);
           }
-          lab.appendChild(cb); lab.appendChild(sp); li.appendChild(lab); ul.appendChild(li);
+          lab.appendChild(cb); lab.appendChild(sp); li.appendChild(lab);
+          if (exNames.indexOf(x.name) > -1) {
+            var rmx = document.createElement('button');
+            rmx.type = 'button'; rmx.className = 'chip chip--small'; rmx.textContent = 'Entfernen';
+            rmx.setAttribute('aria-label', x.name + ' von der Liste entfernen');
+            rmx.addEventListener('click', function () { saveExtras(shopExtras().filter(function (e) { return e.n !== x.name; })); renderItems(); });
+            li.appendChild(rmx);
+          }
+          ul.appendChild(li);
         });
         sec.appendChild(h); sec.appendChild(ul); groups.appendChild(sec);
       });
@@ -260,8 +276,7 @@
     }
 
     $('[data-action="clear"]', root).addEventListener('click', function () {
-      if (shopSlugs().length && !window.confirm('Einkaufsliste leeren?')) { return; }
-      saveShop([]); renderRecipes(); renderItems();
+      saveShop([]); saveExtras([]); renderRecipes(); renderItems();
     });
     $('[data-action="uncheck"]', root).addEventListener('click', function () {
       try {
@@ -480,6 +495,17 @@
         var m = document.createElement('span');
         m.className = 'fav-mark'; m.innerHTML = ICON.heartFill; m.setAttribute('aria-label', 'Favorit');
         li.querySelector('a').appendChild(m);
+        var rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'chip chip--small fav-remove'; rm.textContent = 'Entfernen'; rm.hidden = true;
+        rm.setAttribute('aria-label', (li.querySelector('.recipe-list__name') ? li.querySelector('.recipe-list__name').textContent : 'Rezept') + ' aus den Favoriten entfernen');
+        rm.addEventListener('click', function () {
+          saveFavs(favs().filter(function (x) { return x !== slug; }));
+          fav = favs();
+          var mk = li.querySelector('.fav-mark'); if (mk) { mk.remove(); }
+          rm.remove();
+          run();
+        });
+        li.appendChild(rm);
       }
     });
     function run() {
@@ -500,10 +526,16 @@
         li.hidden = !ok;
         if (ok && slug && !li.hasAttribute('data-editorial')) { shown += 1; }
       });
+      var firstSec = null;
       $$('.kn-section').forEach(function (sec) {
         var any = $$('li', sec).some(function (li) { return !li.hidden; });
         sec.hidden = !any;
+        sec.classList.remove('is-first');
+        if (any && !firstSec) { firstSec = sec; }
       });
+      if (firstSec) { firstSec.classList.add('is-first'); }
+      document.body.classList.toggle('is-favview', active === 'favoriten');
+      $$('.fav-remove').forEach(function (b) { b.hidden = active !== 'favoriten'; });
       if (count) {
         count.textContent = shown + (shown === 1 ? ' Rezept' : ' Rezepte');
         if (active === 'favoriten' && shown === 0) { count.textContent = 'Noch keine Favoriten. Tippe auf einer Rezeptseite auf „Merken“.'; }
@@ -517,7 +549,90 @@
       });
     });
     input.addEventListener('input', run);
+    var favChip = chips.filter(function (c) { return c.getAttribute('data-filter') === 'favoriten'; })[0];
+    if (location.hash === '#favoriten' && favChip) { favChip.click(); return; }
     run();
+  }
+
+
+  /* ---------------------------------------------------------- Vorratsküche (Akkordeon + Einkaufsliste) */
+  function initPantry() {
+    var root = $('[data-pantry]');
+    if (!root) { return; }
+    var rows = $$('.pitems li', root), groups = $$('.acc__item', root);
+    function paint() {
+      var names = shopExtras().map(function (x) { return x.n; });
+      rows.forEach(function (li) {
+        var on = names.indexOf(li.getAttribute('data-name')) > -1, b = $('[data-add]', li);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-on', on);
+        $('.pbtn__plus', b).textContent = on ? '✓' : '+';
+        $('.pbtn__txt', b).textContent = on ? 'Auf der Liste' : 'Liste';
+      });
+      groups.forEach(function (g) {
+        var ab = $('[data-addall]', g), lis2 = $$('.pitems li', g);
+        var allOn2 = lis2.every(function (li) { return names.indexOf(li.getAttribute('data-name')) > -1; });
+        ab.textContent = allOn2 ? 'Alle von der Einkaufsliste nehmen' : 'Alle ' + ab.getAttribute('data-gname') + ' auf die Einkaufsliste';
+        ab.setAttribute('aria-pressed', allOn2 ? 'true' : 'false');
+        var boxes = $$('input[type="checkbox"]', g), have = boxes.filter(function (c) { return c.checked; }).length;
+        $('[data-count]', g).textContent = have + ' von ' + boxes.length;
+      });
+      var sc = $('[data-shopcount]'), total = shopSlugs().length + shopExtras().length;
+      if (sc) { sc.textContent = total ? '(' + total + ')' : ''; }
+    }
+    function add(li, a) {
+      var n = li.getAttribute('data-name');
+      if (!a.some(function (x) { return x.n === n; })) { a.push({ n: n, c: li.getAttribute('data-cat') }); }
+      return a;
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-add]'), all = e.target.closest('[data-addall]');
+      if (b) {
+        var li = b.closest('li'), n = li.getAttribute('data-name'), a = shopExtras();
+        if (a.some(function (x) { return x.n === n; })) { a = a.filter(function (x) { return x.n !== n; }); } else { a = add(li, a); }
+        saveExtras(a); paint();
+      } else if (all) {
+        var lis = $$('.pitems li', all.closest('.acc__item')), a2 = shopExtras();
+        var names2 = a2.map(function (x) { return x.n; });
+        var allOn = lis.every(function (li) { return names2.indexOf(li.getAttribute('data-name')) > -1; });
+        if (allOn) {
+          var gone = lis.map(function (li) { return li.getAttribute('data-name'); });
+          a2 = a2.filter(function (x) { return gone.indexOf(x.n) < 0; });
+        } else { lis.forEach(function (li) { a2 = add(li, a2); }); }
+        saveExtras(a2); paint();
+      }
+    });
+    root.addEventListener('change', paint);
+    /* nur eine Gruppe gleichzeitig offen */
+    root.addEventListener('toggle', function (e) {
+      if (e.target.open) { groups.forEach(function (g) { if (g !== e.target) { g.open = false; } }); }
+    }, true);
+    window.addEventListener('storage', paint);
+    paint();
+  }
+
+  /* ---------------------------------------------------------- Lexikon (Suche) */
+  function initLexi() {
+    var root = $('[data-lexi]'), q = $('[data-lexq]');
+    if (!root || !q) { return; }
+    var none = $('[data-lexnone]'), items = $$('.lexi', root), letters = $$('[data-letter]', root);
+    var fold = function (t) { return t.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u'); };
+    var hay = items.map(function (i) { return fold(i.textContent); });
+    function run() {
+      var toks = fold(q.value).split(/\s+/).filter(Boolean), shown = 0;
+      items.forEach(function (it, i) {
+        var ok = toks.every(function (t) { return hay[i].indexOf(t) > -1 || (t.length > 4 && hay[i].indexOf(t.replace(/(en|n|e|s)$/, '')) > -1); });
+        it.hidden = !ok;
+        if (ok) { shown++; }
+      });
+      letters.forEach(function (l) {
+        var el = l.nextElementSibling, any = false;
+        while (el && !el.hasAttribute('data-letter')) { if (!el.hidden) { any = true; } el = el.nextElementSibling; }
+        l.hidden = !any;
+      });
+      none.hidden = shown > 0;
+    }
+    q.addEventListener('input', run);
   }
 
   /* ---------------------------------------------------------- Start */
@@ -529,6 +644,8 @@
     var rec = $('[data-recipe]');
     if (rec && rec.classList.contains('split__body')) { initFav(rec); initShopButton(rec); initChecks(rec); initTimers(rec); }
     initShopList();
+    initPantry();
+    initLexi();
     initTabs();
     $$('[data-recipe]').forEach(function (r) { initPortions(r); });
     initFilter();
