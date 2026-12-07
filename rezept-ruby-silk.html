@@ -14,56 +14,73 @@
   <link rel="preload" href="fonts/cormorant-garamond-normal-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/montserrat-normal-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/great-vibes-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=70">
-  <link rel="stylesheet" href="css/design-system.css?v=70">
+  <link rel="stylesheet" href="fonts/fonts.css?v=71">
+  <link rel="stylesheet" href="css/design-system.css?v=71">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#28111d">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <script src="js/theme.js?v=70"></script>
+  <script src="js/theme.js?v=71"></script>
 </head>
 <body data-type="gemischt" class="">
-<script src="js/theme-body.js?v=70"></script>
+<script src="js/theme-body.js?v=71"></script>
   <div class="page page--split">
     <div class="split">
       <figure class="split__media">
         <img src="./images/rezept-ruby-silk.jpg" alt="Ruby & Silk" width="1200" height="1800" fetchpriority="high" decoding="async" style="object-position:50% 45%">
       </figure>
-      <!-- REZEPT VORBEREITET: Bild ist eingebaut. Titel, Zutaten, Schritte und Texte unten sind Platzhalter, bitte mit dem echten Rezept ersetzen;
-           dazu passend den Eintrag "ruby-silk" in js/recipes-data.js (Einkaufsliste) ergänzen. -->
-      <div class="split__body" data-recipe="ruby-silk" data-base="4" data-label="Portionen">
-        <p class="meta">Longevity Profil: folgt</p>
+      <div class="split__body" data-recipe="ruby-silk" data-base="3" data-label="Portionen">
+        <p class="meta">Longevity Profil: Pflanzliches Protein, Ballaststoffe, Polyphenole</p>
         <h1 class="page-title">Ruby &amp; Silk</h1>
-        <p class="quote-script recipe-intro" style="font-size:26pt">Einleitung folgt.</p>
-        <p class="body-text recipe-intro">Beschreibung des Rezepts folgt.</p>
+        <p class="quote-script recipe-intro" style="font-size:26pt">Rubinrot auf Seide.</p>
+        <p class="body-text recipe-intro">Geröstete Rotkohlspalten auf seidiger Tahini-Tofu-Creme mit Haselnuss-Crunch.</p>
         <div class="tools" role="group" aria-label="Werkzeuge">
           <button type="button" class="tool" data-action="fav" aria-pressed="false">Merken</button>
           <button type="button" class="tool" data-action="shop" aria-pressed="false">Einkaufsliste</button>
           <a class="tool tool--link" href="bonus-einkaufsliste.html" data-shop-link hidden>Liste ansehen</a>
         </div>
         <section class="split__sec">
-          <p class="prep-time"><span class="meta">Zubereitung</span> ca. <span class="prep-time__val">XX</span> Min.</p>
+          <p class="prep-time"><span class="meta">Zubereitung</span> ca. <span class="prep-time__val">15</span> Min.<br><span class="prep-time__extra">Backzeit ca. 25–30 Min.</span></p>
           <h2 class="split__h">Die Elemente</h2>
-          <div class="portions"><label for="p-ruby-silk">Portionen</label><input id="p-ruby-silk" type="range" min="1" max="8" step="1" value="4"><output for="p-ruby-silk">4</output></div>
+          <div class="portions"><label for="p-ruby-silk">Portionen</label><input id="p-ruby-silk" type="range" min="1" max="8" step="1" value="3"><output for="p-ruby-silk">3</output></div>
           <ul class="elements">
-            <li><span>Zutat folgt</span><span>Menge</span></li>
-            <li><span>Zutat folgt</span><span>Menge</span></li>
-            <li><span>Zutat folgt</span><span>Menge</span></li>
+            <li class="elements__sub">Gerösteter Rotkohl</li>
+            <li><span>Rotkohl, mittelgroß</span><span>1</span></li>
+            <li><span>Natives Olivenöl extra</span><span>3 EL</span></li>
+            <li><span>Salz &amp; Pfeffer</span><span>nach Geschmack</span></li>
+            <li class="elements__sub">Seidentofu-Creme</li>
+            <li><span>Seidentofu</span><span>400 g</span></li>
+            <li><span>Knoblauchzehen</span><span>2</span></li>
+            <li><span>Tahini</span><span>1 EL</span></li>
+            <li><span>Kreuzkümmel</span><span>½ TL</span></li>
+            <li><span>Salz &amp; Pfeffer</span><span>nach Geschmack</span></li>
+            <li class="elements__sub">Topping</li>
+            <li><span>Haselnüsse</span><span>2 EL</span></li>
+            <li><span>Petersilie, gehackt</span><span>2 EL</span></li>
+            <li><span>Chiliflocken</span><span>1 Prise</span></li>
+            <li><span>Natives Olivenöl extra</span><span>etwas</span></li>
           </ul>
-          <p class="recipe-note">Rezept für 4 Portionen.</p>
+          <p class="recipe-note">Rezept für 2–3 Portionen.</p>
         </section>
         <section class="split__sec">
           <h2 class="split__h">Das Ritual</h2>
           <ol class="ritual">
-            <li><span class="ritual__num">01</span><span><strong>Schritt folgt:</strong> Beschreibung folgt.</span></li>
-            <li><span class="ritual__num">02</span><span><strong>Schritt folgt:</strong> Beschreibung folgt.</span></li>
-            <li><span class="ritual__num">03</span><span><strong>Schritt folgt:</strong> Beschreibung folgt.</span></li>
+            <li><span class="ritual__num">01</span><span><strong>Der Ofen:</strong> Den Backofen auf 180 °C Umluft vorheizen.</span></li>
+            <li><span class="ritual__num">02</span><span><strong>Der Kohl:</strong> Die äußeren Blätter des Rotkohls entfernen. Den Kohl halbieren und jede Hälfte in vier Spalten schneiden. Den Strunk dabei nicht vollständig entfernen, damit die Spalten beim Rösten zusammenhalten.</span></li>
+            <li><span class="ritual__num">03</span><span><strong>Die Röstung:</strong> Die Rotkohlspalten auf ein mit Backpapier ausgelegtes Backblech legen, von beiden Seiten mit Olivenöl bestreichen und mit Salz und Pfeffer würzen. Im vorgeheizten Backofen etwa 25–30 Minuten rösten, bis die Ränder leicht gebräunt sind und der Rotkohl noch etwas Biss hat.</span></li>
+            <li><span class="ritual__num">04</span><span><strong>Die Creme:</strong> In der Zwischenzeit den Seidentofu gut abtropfen lassen. Zusammen mit dem geschälten Knoblauch, Tahini, Kreuzkümmel, Salz und Pfeffer zu einer glatten, seidigen Creme mixen.</span></li>
+            <li><span class="ritual__num">05</span><span><strong>Der Crunch:</strong> Die Haselnüsse grob hacken und in einer Pfanne ohne Fett goldbraun rösten.</span></li>
+            <li><span class="ritual__num">06</span><span><strong>Das Finale:</strong> Die Seidentofu-Creme auf Tellern verstreichen und die gerösteten Rotkohlspalten darauf arrangieren. Mit gerösteten Haselnüssen, gehackter Petersilie und Chiliflocken bestreuen. Zum Abschluss mit etwas Olivenöl beträufeln.</span></li>
           </ol>
         </section>
         <aside class="tip">
-          <span class="meta">Longevity-Tipp</span>
-          <p>Tipp folgt.</p>
+          <span class="meta">Longevity-Faktor</span>
+          <p>Rotkohl verdankt seine intensive Farbe den Anthocyanen, sekundären Pflanzenstoffen mit antioxidativen Eigenschaften. Seine Ballaststoffe unterstützen eine vielfältige Darmflora, während Seidentofu hochwertiges pflanzliches Protein liefert. Tahini, Haselnüsse und Olivenöl ergänzen das Gericht um ungesättigte Fettsäuren.</p>
+          <p>Eine harmonische Kombination aus pflanzlichem Protein, Ballaststoffen, Polyphenolen und hochwertigen Fetten.</p>
+          <span class="meta tip__kitchen">Gut zu wissen</span>
+          <p>Rotkohl gehört zur Familie der Kreuzblütler und enthält neben Anthocyanen auch Glucosinolate, aus denen beim Zerkleinern bioaktive Pflanzenstoffe entstehen können.</p>
+          <p>Wer den Knoblauch etwas milder mag, kann ihn ungeschält während der letzten 15 Minuten mit dem Rotkohl im Ofen rösten und anschließend unter die Seidentofu-Creme mixen.</p>
         </aside>
         <section class="split__sec notes">
           <h2 class="split__h">Meine Notizen</h2>
@@ -73,14 +90,14 @@
     </div>
     <div class="split__nav">
     <nav class="page-nav" aria-label="Seitennavigation">
-      <a href="rezept-thai-salat.html" class="prev">&larr; Thai-Salat</a>
+      <a href="rezept-rainbow-fusion.html" class="prev">&larr; Rainbow Fusion</a>
       <div class="nav-mid"><span class="folio" aria-label="Seite 23">23</span><a href="inhalt.html" class="nav-center">Inhalt</a></div>
       <a href="kapitel-2.html" class="next">Kapitel 3 &rarr;</a>
     </nav>
     </div>
   </div>
-<script src="js/lib.js?v=70" defer></script>
-<script src="js/book.js?v=70" defer></script>
-<script src="js/app.js?v=70" defer></script>
+<script src="js/lib.js?v=71" defer></script>
+<script src="js/book.js?v=71" defer></script>
+<script src="js/app.js?v=71" defer></script>
 </body>
 </html>

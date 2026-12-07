@@ -960,17 +960,169 @@ window.BOOK_RECIPES = {
    }
   ]
  },
- "thai-salat": {
-  "t": "Thai-Salat",
-  "base": 4,
+ "rainbow-fusion": {
+  "t": "Rainbow Fusion",
+  "base": 2,
   "label": "Portionen",
-  "items": []
+  "items": [
+   {
+    "n": "Glasnudeln",
+    "q": "90 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Karotten",
+    "q": "130 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Rotkohl",
+    "q": "140 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Edamame",
+    "q": "100 g",
+    "c": "Tiefkühl",
+    "x": 0
+   },
+   {
+    "n": "Koriander",
+    "q": "½ Bund",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Sesam",
+    "q": "1 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Erdnüsse",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Erdnussmus",
+    "q": "3 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Limettensaft",
+    "q": "½ Limette",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Ingwer",
+    "q": "1 TL",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Sojasauce",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kokosmilch",
+    "q": "80 ml",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Chiliflocken",
+    "q": "nach Geschmack",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
  },
  "ruby-silk": {
   "t": "Ruby & Silk",
-  "base": 4,
+  "base": 3,
   "label": "Portionen",
-  "items": []
+  "items": [
+   {
+    "n": "Rotkohl",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Natives Olivenöl extra",
+    "q": "3 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "nach Geschmack",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Seidentofu",
+    "q": "400 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Knoblauchzehen",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Tahini",
+    "q": "1 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kreuzkümmel",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "nach Geschmack",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Haselnüsse",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Petersilie",
+    "q": "2 EL",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Chiliflocken",
+    "q": "1 Prise",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Natives Olivenöl extra",
+    "q": "etwas",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   }
+  ]
  },
  "farinata": {
   "t": "Ligurische Farinata",
@@ -1745,28 +1897,236 @@ window.BOOK_RECIPES = {
    }
   ]
  },
- "upside-down-kuchen": {
-  "t": "Upside-Down-Kuchen",
-  "base": 4,
-  "label": "Portionen",
-  "items": []
+ "blood-orange-cake": {
+  "t": "Blood Orange Cake",
+  "base": 12,
+  "label": "Stücke",
+  "items": [
+   {
+    "n": "Blutorangen",
+    "q": "3",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Butter zum Einfetten",
+    "q": "etwas",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup",
+    "q": "1 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Mandeln",
+    "q": "250 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Hafermehl",
+    "q": "80 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Eier",
+    "q": "4",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Magerquark",
+    "q": "250 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Natives Olivenöl extra",
+    "q": "80 ml",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kokosblütenzucker",
+    "q": "60 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Backpulver",
+    "q": "2 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Orangenabrieb",
+    "q": "2 TL",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Zimt",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Kardamom",
+    "q": "¼ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz",
+    "q": "1 Prise",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   }
+  ]
  },
  "omega-glow": {
   "t": "Omega Glow",
-  "base": 4,
+  "base": 2,
   "label": "Portionen",
-  "items": []
+  "items": [
+   {
+    "n": "Magerquark",
+    "q": "250 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Leinöl",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup oder Süßungsmittel deiner Wahl",
+    "q": "1–2 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Passionsfrüchte oder Früchte deiner Wahl",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   }
+  ]
  },
- "chia-pudding": {
-  "t": "Chia-Pudding mit Beeren",
-  "base": 4,
+ "berry-glow": {
+  "t": "Berry Glow",
+  "base": 2,
   "label": "Portionen",
-  "items": []
+  "items": [
+   {
+    "n": "Chiasamen",
+    "q": "40 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Mandeldrink",
+    "q": "250 ml",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup",
+    "q": "1–2 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Bourbon-Vanille",
+    "q": "½ TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Griechischer Naturjoghurt oder Skyr",
+    "q": "250 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Beeren nach Wahl",
+    "q": "150 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup",
+    "q": "1–2 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Granola",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Frische Beeren nach Wahl",
+    "q": "einige",
+    "c": "Obst & Gemüse",
+    "x": 0
+   }
+  ]
  },
  "amber-velvet": {
   "t": "Amber Velvet",
   "base": 4,
-  "label": "Portionen",
-  "items": []
+  "label": "Schalen",
+  "items": [
+   {
+    "n": "Kaki-Fruchtfleisch",
+    "q": "380 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Zartbitterschokolade",
+    "q": "100 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Pistazien",
+    "q": "20 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Haselnüsse",
+    "q": "20 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Ahornsirup",
+    "q": "2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Fleur de Sel",
+    "q": "1 großzügige Prise",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Granatapfelkerne",
+    "q": "2–3 EL",
+    "c": "Obst & Gemüse",
+    "x": 0
+   }
+  ]
  }
 };

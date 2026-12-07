@@ -483,16 +483,20 @@
       }
     });
     function run() {
-      var q = (input.value || '').toLowerCase().trim();
+      /* Suche: Umlaute/Akzente werden ignoriert, mehrere Wörter müssen alle vorkommen, Endungen (Suppen, Salate) werden toleriert */
+      var fold = function (t) { return t.toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u'); };
+      var tokens = fold(input.value || '').split(/\s+/).filter(Boolean);
       var shown = 0;
       items.forEach(function (li) {
         var slug = li.getAttribute('data-slug');
         var tags = (li.getAttribute('data-tags') || '').split(' ');
-        var hay = (li.getAttribute('data-search') || li.textContent).toLowerCase();
+        var hay = fold(li.getAttribute('data-search') || li.textContent);
         var ok = true;
         if (active === 'favoriten') { ok = !!slug && fav.indexOf(slug) > -1; }
         else if (active !== 'alle') { ok = tags.indexOf(active) > -1; }
-        if (ok && q) { ok = hay.indexOf(q) > -1; }
+        if (ok && tokens.length) {
+          ok = tokens.every(function (t) { return hay.indexOf(t) > -1 || (t.length > 4 && hay.indexOf(t.replace(/(en|n|e|s)$/, '')) > -1); });
+        }
         li.hidden = !ok;
         if (ok && slug && !li.hasAttribute('data-editorial')) { shown += 1; }
       });

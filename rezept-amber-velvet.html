@@ -14,56 +14,67 @@
   <link rel="preload" href="fonts/cormorant-garamond-normal-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/montserrat-normal-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/great-vibes-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=70">
-  <link rel="stylesheet" href="css/design-system.css?v=70">
+  <link rel="stylesheet" href="fonts/fonts.css?v=71">
+  <link rel="stylesheet" href="css/design-system.css?v=71">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#28111d">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <script src="js/theme.js?v=70"></script>
+  <script src="js/theme.js?v=71"></script>
 </head>
 <body data-type="gemischt" class="">
-<script src="js/theme-body.js?v=70"></script>
+<script src="js/theme-body.js?v=71"></script>
   <div class="page page--split">
     <div class="split">
       <figure class="split__media">
         <img src="./images/rezept-amber-velvet.jpg" alt="Amber Velvet" width="1200" height="1800" fetchpriority="high" decoding="async" style="object-position:50% 45%">
       </figure>
-      <!-- REZEPT VORBEREITET: Bild ist eingebaut. Titel, Zutaten, Schritte und Texte unten sind Platzhalter, bitte mit dem echten Rezept ersetzen;
-           dazu passend den Eintrag "amber-velvet" in js/recipes-data.js (Einkaufsliste) ergänzen. -->
-      <div class="split__body" data-recipe="amber-velvet" data-base="4" data-label="Portionen">
-        <p class="meta">Longevity Profil: folgt</p>
+      <div class="split__body" data-recipe="amber-velvet" data-base="4" data-label="Schalen">
+        <p class="meta">Longevity Profil: Ballaststoffe, Pflanzenstoffe, ungesättigte Fette</p>
         <h1 class="page-title">Amber Velvet</h1>
-        <p class="quote-script recipe-intro" style="font-size:26pt">Einleitung folgt.</p>
-        <p class="body-text recipe-intro">Beschreibung des Rezepts folgt.</p>
+        <p class="quote-script recipe-intro" style="font-size:26pt">Samtig wie Bernstein.</p>
+        <p class="body-text recipe-intro">Seidige Kaki-Schokoladen-Creme mit Pistazien-Haselnuss-Krokant und Granatapfel.</p>
         <div class="tools" role="group" aria-label="Werkzeuge">
           <button type="button" class="tool" data-action="fav" aria-pressed="false">Merken</button>
           <button type="button" class="tool" data-action="shop" aria-pressed="false">Einkaufsliste</button>
           <a class="tool tool--link" href="bonus-einkaufsliste.html" data-shop-link hidden>Liste ansehen</a>
         </div>
         <section class="split__sec">
-          <p class="prep-time"><span class="meta">Zubereitung</span> ca. <span class="prep-time__val">XX</span> Min.</p>
+          <p class="prep-time"><span class="meta">Zubereitung</span> ca. <span class="prep-time__val">20</span> Min.<br><span class="prep-time__extra">Kühlzeit mind. 2 Std.</span></p>
           <h2 class="split__h">Die Elemente</h2>
-          <div class="portions"><label for="p-amber-velvet">Portionen</label><input id="p-amber-velvet" type="range" min="1" max="8" step="1" value="4"><output for="p-amber-velvet">4</output></div>
+          <div class="portions"><label for="p-amber-velvet">Schalen</label><input id="p-amber-velvet" type="range" min="1" max="8" step="1" value="4"><output for="p-amber-velvet">4</output></div>
           <ul class="elements">
-            <li><span>Zutat folgt</span><span>Menge</span></li>
-            <li><span>Zutat folgt</span><span>Menge</span></li>
-            <li><span>Zutat folgt</span><span>Menge</span></li>
+            <li class="elements__sub">Kaki-Schokoladen-Creme</li>
+            <li><span>Kaki-Fruchtfleisch, reif (ca. 2–3 Kakis)</span><span>380 g</span></li>
+            <li><span>Zartbitterschokolade, 70–85 % Kakaoanteil</span><span>100 g</span></li>
+            <li class="elements__sub">Pistazien-Haselnuss-Krokant</li>
+            <li><span>Pistazien, gehackt</span><span>20 g</span></li>
+            <li><span>Haselnüsse, gehackt</span><span>20 g</span></li>
+            <li><span>Ahornsirup</span><span>2 EL</span></li>
+            <li><span>Fleur de Sel</span><span>1 großzügige Prise</span></li>
+            <li class="elements__sub">Topping</li>
+            <li><span>Granatapfelkerne</span><span>2–3 EL</span></li>
           </ul>
-          <p class="recipe-note">Rezept für 4 Portionen.</p>
+          <p class="recipe-note">Rezept für 4 Dessertschalen.</p>
         </section>
         <section class="split__sec">
           <h2 class="split__h">Das Ritual</h2>
           <ol class="ritual">
-            <li><span class="ritual__num">01</span><span><strong>Schritt folgt:</strong> Beschreibung folgt.</span></li>
-            <li><span class="ritual__num">02</span><span><strong>Schritt folgt:</strong> Beschreibung folgt.</span></li>
-            <li><span class="ritual__num">03</span><span><strong>Schritt folgt:</strong> Beschreibung folgt.</span></li>
+            <li><span class="ritual__num">01</span><span><strong>Das Krokant:</strong> Pistazien und Haselnüsse in einer beschichteten Pfanne ohne Fett leicht anrösten und herausnehmen.</span></li>
+            <li><span class="ritual__num">02</span><span><strong>Der Sirup:</strong> Ahornsirup in die Pfanne geben und bei mittlerer Hitze einige Minuten einkochen lassen, bis er dickflüssig wird und etwa 150 °C erreicht.</span></li>
+            <li><span class="ritual__num">03</span><span><strong>Das Finish:</strong> Die gerösteten Nüsse hinzugeben und zügig vermengen. Die Masse auf Backpapier verteilen, dünn ausstreichen und mit Fleur de Sel bestreuen. Vollständig auskühlen lassen und in kleine Stücke brechen.</span></li>
+            <li><span class="ritual__num">04</span><span><strong>Die Schokolade:</strong> Die Zartbitterschokolade über einem Wasserbad schmelzen und etwas abkühlen lassen.</span></li>
+            <li><span class="ritual__num">05</span><span><strong>Die Creme:</strong> Die Kakis schälen, grob würfeln und fein pürieren. Die flüssige Schokolade hinzugeben und alles zu einer seidigen Creme mixen. Das Fruchtfleisch sollte dabei Zimmertemperatur haben.</span></li>
+            <li><span class="ritual__num">06</span><span><strong>Das Kühlen:</strong> Die Creme auf vier Dessertschalen verteilen und mindestens zwei Stunden im Kühlschrank fest werden lassen.</span></li>
+            <li><span class="ritual__num">07</span><span><strong>Das Finale:</strong> Kurz vor dem Servieren mit dem Pistazien-Haselnuss-Krokant und frischen Granatapfelkernen garnieren.</span></li>
           </ol>
         </section>
         <aside class="tip">
-          <span class="meta">Longevity-Tipp</span>
-          <p>Tipp folgt.</p>
+          <span class="meta">Longevity-Faktor</span>
+          <p>Reife Kakis liefern Ballaststoffe und Carotinoide. Dunkle Schokolade bringt Kakao-Polyphenole mit, Pistazien und Haselnüsse liefern ungesättigte Fettsäuren, und der Granatapfel ergänzt sekundäre Pflanzenstoffe.</p>
+          <span class="meta tip__kitchen">Gut zu wissen</span>
+          <p>Das Krokant separat und luftdicht bei Zimmertemperatur aufbewahren, damit es knusprig bleibt.</p>
         </aside>
         <section class="split__sec notes">
           <h2 class="split__h">Meine Notizen</h2>
@@ -73,14 +84,14 @@
     </div>
     <div class="split__nav">
     <nav class="page-nav" aria-label="Seitennavigation">
-      <a href="rezept-chia-pudding.html" class="prev">&larr; Chia-Pudding</a>
+      <a href="rezept-berry-glow.html" class="prev">&larr; Berry Glow</a>
       <div class="nav-mid"><span class="folio" aria-label="Seite 40">40</span><a href="inhalt.html" class="nav-center">Inhalt</a></div>
       <a href="bonus-wochenplan.html" class="next">Wochenplan &rarr;</a>
     </nav>
     </div>
   </div>
-<script src="js/lib.js?v=70" defer></script>
-<script src="js/book.js?v=70" defer></script>
-<script src="js/app.js?v=70" defer></script>
+<script src="js/lib.js?v=71" defer></script>
+<script src="js/book.js?v=71" defer></script>
+<script src="js/app.js?v=71" defer></script>
 </body>
 </html>

@@ -1552,3 +1552,8 @@ html:not([data-theme="dark"]) .bs__tag { color: var(--color-mauve); }
 /* Longevity-Tipps: mehrere Absätze, "Aus der Küche" als zweite Zeile */
 .tip p + p { margin-top: .8rem; }
 .tip .tip__kitchen { display: block; margin-top: var(--space-3); }
+
+/* Zubereitung: zweite Zeile für Back-, Kühl- oder Quellzeit */
+.prep-time { text-align: right; }
+.prep-time__extra { display: block; }
+.prep-time__extra { white-space: normal; }
