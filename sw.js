@@ -1,5 +1,5 @@
 /* Service Worker: Offline-Modus. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261207-v85-cover20';
+const VERSION = 'atelier-book-20261207-v86-vorwort';
 const CORE = [
  "./",
  "./index.html",
