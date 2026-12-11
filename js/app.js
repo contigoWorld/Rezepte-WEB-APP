@@ -1,3 +1,8 @@
+/*
+  EAT SMART. AGE SLOW. – Winter-Edition (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
+*/
 /* Atelier for Food: Web-App-Funktionen.
    Favoriten, Portionsrechner, Timer, Abhaken, Suche und Filter, Dark Mode, Offline. */
 (function () {
@@ -57,7 +62,7 @@
     var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
     var last = 0, ticking = false;
     function setAway(away) {
-      $$('.book-close, .theme-toggle').forEach(function (b) { b.classList.toggle('is-away', away); });
+      $$('.book-close, .theme-toggle, .fs-toggle').forEach(function (b) { b.classList.toggle('is-away', away); });
     }
     function update() {
       ticking = false;
@@ -86,7 +91,7 @@
 
   function initPaging() {
     document.addEventListener('keydown', function (e) {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) { return; }
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || document.body.classList.contains('is-cooking') || $('.wp')) { return; }
       var t = e.target, tag = t && t.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) { return; }
       var n = neighbours();
@@ -97,7 +102,7 @@
     var sx = 0, sy = 0, st = 0, ok = false;
     document.addEventListener('touchstart', function (e) {
       var t = e.target;
-      ok = e.touches.length === 1 && !(t.closest && t.closest('input, textarea, select, button, .timer, .theme-toggle'));
+      ok = e.touches.length === 1 && !document.body.classList.contains('is-cooking') && !$('.wp') && !(t.closest && t.closest('input, textarea, select, button, .timer, .theme-toggle, .fs-toggle, .install-hint'));
       if (ok) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }
     }, { passive: true });
     document.addEventListener('touchend', function (e) {
@@ -114,7 +119,7 @@
     var a = document.createElement('a');
     a.className = 'book-close';
     a.href = 'index.html';
-    a.textContent = 'Buch schließen';
+    a.textContent = 'Edition schließen';
     a.setAttribute('title', 'Zurück zum Cover');
     document.body.appendChild(a);
   }
@@ -176,6 +181,26 @@
     var data = window.BOOK_RECIPES;
     if (!root || !data) { return; }
     var rlist = $('[data-rlist]', root), groups = $('[data-groups]', root), empty = $('[data-empty]', root), count = $('[data-count]', root);
+    var current = [];
+    var share = document.createElement('div');
+    share.className = 'shoplist__share';
+    share.innerHTML = '<button type="button" class="tool" data-share="link">Liste teilen</button><button type="button" class="tool" data-share="text">Als Text kopieren</button><p class="shoplist__msg" aria-live="polite"></p>';
+    groups.parentNode.insertBefore(share, groups);
+    var smsg = $('.shoplist__msg', share);
+    share.addEventListener('click', function (e) {
+      var k = e.target.closest && e.target.closest('[data-share]');
+      if (!k || !current.length) { return; }
+      if (k.getAttribute('data-share') === 'text') {
+        copyText(listText(current)).then(function () { smsg.textContent = 'Die Liste ist kopiert und kann z. B. in WhatsApp eingefügt werden.'; }, function () { smsg.textContent = 'Kopieren hat nicht geklappt.'; });
+        return;
+      }
+      var url = listUrl(current);
+      if (navigator.share && (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) {
+        navigator.share({ title: 'Einkaufsliste', text: 'Unsere Einkaufsliste zum Abhaken:', url: url }).catch(function () { /* abgebrochen */ });
+      } else {
+        copyText(url).then(function () { smsg.textContent = 'Link kopiert. Wer ihn öffnet, sieht nur diese Liste und kann abhaken.'; }, function () { smsg.textContent = 'Kopieren hat nicht geklappt.'; });
+      }
+    });
 
     function factor(slug) {
       var r = data[slug];
@@ -194,8 +219,10 @@
       ex.forEach(function (x) { entries.push({ name: x.n, cat: x.c, qty: '', f: 1, noqty: true }); });
       var exNames = ex.map(function (x) { return x.n; });
       var agg = L.aggregate(entries);
+      current = agg;
       groups.innerHTML = '';
       empty.hidden = slugs.length > 0 || ex.length > 0;
+      if (share) { share.hidden = !agg.length; }
       CATS.forEach(function (cat) {
         var list = agg.filter(function (x) { return x.cat === cat; });
         if (!list.length) { return; }
@@ -635,6 +662,346 @@
     q.addEventListener('input', run);
   }
 
+  /* ---------------------------------------------------------- Schriftgröße (3 Stufen, gilt im ganzen Buch) */
+  function initFontSize() {
+    if (IS_COVER) { return; }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fs-toggle';
+    btn.innerHTML = 'A<span aria-hidden="true">a</span>';
+    function paint() {
+      var v = get('fs') || '1';
+      document.documentElement.setAttribute('data-fs', v);
+      btn.setAttribute('data-level', v);
+      btn.setAttribute('aria-label', 'Schriftgröße ändern, Stufe ' + v + ' von 3');
+      btn.title = 'Schriftgröße: Stufe ' + v + ' von 3';
+    }
+    btn.addEventListener('click', function () {
+      set('fs', String((parseInt(get('fs') || '1', 10) % 3) + 1));
+      paint();
+    });
+    paint();
+    document.body.appendChild(btn);
+  }
+
+  /* ---------------------------------------------------------- Rezept-Werkzeuge: Kochmodus, Wochenplan, Drucken */
+  function mkTool(label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tool';
+    b.textContent = label;
+    return b;
+  }
+
+  function initRecipeTools(rec) {
+    var tools = $('.tools', rec);
+    if (!tools) { return; }
+    var more = document.createElement('div');
+    more.className = 'tools tools--more';
+    more.setAttribute('role', 'group');
+    more.setAttribute('aria-label', 'Weitere Werkzeuge');
+    tools.parentNode.insertBefore(more, tools.nextSibling);
+    initCookMode(rec, more);
+    initPlanAdd(rec, more);
+    var pr = mkTool('Drucken');
+    pr.setAttribute('aria-label', 'Rezept drucken oder als PDF speichern');
+    pr.addEventListener('click', function () { window.print(); });
+    more.appendChild(pr);
+    /* Abschlussgruß, nur im Ausdruck sichtbar */
+    var sign = document.createElement('div');
+    sign.className = 'print-sign';
+    sign.setAttribute('aria-hidden', 'true');
+    sign.innerHTML = '<p class="print-sign__hi">Lass es dir schmecken</p><p class="print-sign__name">Deine Martina</p>';
+    var tip = $('aside.tip', rec);
+    if (tip) { tip.parentNode.insertBefore(sign, tip.nextSibling); } else { rec.appendChild(sign); }
+  }
+
+  function stepParts(li) {
+    var body = li.querySelector('span:last-child');
+    var c = body.cloneNode(true);
+    var st = c.querySelector('strong');
+    var title = st ? st.textContent.replace(/:\s*$/, '') : '';
+    if (st) { st.parentNode.removeChild(st); }
+    $$('.timer-row', c).forEach(function (t) { t.parentNode.removeChild(t); });
+    return { title: title, text: c.textContent.replace(/\s+/g, ' ').trim() };
+  }
+
+  function initCookMode(rec, bar) {
+    var steps = $$('.ritual > li', rec);
+    if (!steps.length) { return; }
+    var btn = mkTool('Kochmodus');
+    btn.setAttribute('aria-label', 'Kochmodus starten: Schritt für Schritt, Bildschirm bleibt an');
+    bar.appendChild(btn);
+    var recipeTitle = ($('h1', rec) || {}).textContent || '';
+    var ov = null, idx = 0, lock = null, sx = 0, sy = 0;
+
+    function wake() {
+      if (!ov || !navigator.wakeLock || document.visibilityState !== 'visible') { return; }
+      navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () { /* nicht unterstützt */ });
+    }
+    function onVis() { if (ov && document.visibilityState === 'visible') { wake(); } }
+    function onKey(e) {
+      if (!ov) { return; }
+      if (e.key === 'Escape') { close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    }
+    function render() {
+      var p = stepParts(steps[idx]);
+      $('.cook__progress', ov).textContent = 'Schritt ' + (idx + 1) + ' von ' + steps.length;
+      $('.cook__step', ov).textContent = p.title;
+      $('.cook__step', ov).hidden = !p.title;
+      $('.cook__text', ov).textContent = p.text;
+      var tw = $('.cook__timers', ov);
+      tw.innerHTML = '';
+      L.findDurations(p.text).forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'timer-btn';
+        b.innerHTML = ICON.clock + '<span>Timer ' + d.label + '</span>';
+        b.addEventListener('click', function () { startTimer((p.title || 'Schritt ' + (idx + 1)) + ' · ' + d.label, d.seconds); });
+        tw.appendChild(b);
+      });
+      $('[data-cook="prev"]', ov).disabled = idx === 0;
+      $('[data-cook="next"]', ov).textContent = idx === steps.length - 1 ? 'Fertig' : 'Weiter';
+      $('.cook__body', ov).scrollTop = 0;
+    }
+    function move(d) {
+      if (idx + d >= steps.length) { close(); return; }
+      idx = Math.max(0, idx + d);
+      render();
+    }
+    function open() {
+      ov = document.createElement('div');
+      ov.className = 'cook';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-label', 'Kochmodus: ' + recipeTitle);
+      var out = $('.portions output', rec), lbl = rec.getAttribute('data-label') || 'Portionen';
+      var ing = $('.elements', rec) ? $('.elements', rec).cloneNode(true) : null;
+      if (ing) {
+        $$('li', ing).forEach(function (li) { li.removeAttribute('role'); li.removeAttribute('tabindex'); li.removeAttribute('aria-checked'); li.classList.remove('is-tick'); });
+      }
+      ov.innerHTML =
+        '<div class="cook__head"><span class="cook__title"></span><button type="button" class="cook__close" data-cook="close">Schließen</button></div>' +
+        '<div class="cook__body"><p class="cook__progress" aria-live="polite"></p><h2 class="cook__step"></h2><p class="cook__text"></p><div class="cook__timers"></div>' +
+        '<details class="cook__ing"><summary></summary></details></div>' +
+        '<div class="cook__nav"><button type="button" class="cook__btn" data-cook="prev">Zurück</button><button type="button" class="cook__btn cook__btn--main" data-cook="next">Weiter</button></div>';
+      $('.cook__title', ov).textContent = recipeTitle;
+      $('.cook__ing summary', ov).textContent = 'Zutaten' + (out ? ' für ' + out.textContent + ' ' + lbl : '');
+      if (ing) { $('.cook__ing', ov).appendChild(ing); } else { $('.cook__ing', ov).hidden = true; }
+      ov.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-cook]');
+        if (!a) { return; }
+        var k = a.getAttribute('data-cook');
+        if (k === 'close') { close(); } else { move(k === 'next' ? 1 : -1); }
+      });
+      ov.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+      ov.addEventListener('touchend', function (e) {
+        if (!e.changedTouches.length || (e.target.closest && e.target.closest('.cook__ing'))) { return; }
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) { move(dx < 0 ? 1 : -1); }
+      }, { passive: true });
+      document.body.appendChild(ov);
+      document.body.classList.add('is-cooking');
+      document.addEventListener('keydown', onKey);
+      document.addEventListener('visibilitychange', onVis);
+      idx = 0;
+      render();
+      wake();
+      $('[data-cook="next"]', ov).focus();
+    }
+    function close() {
+      if (!ov) { return; }
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('visibilitychange', onVis);
+      if (lock) { lock.release().catch(function () {}); lock = null; }
+      ov.parentNode.removeChild(ov);
+      ov = null;
+      document.body.classList.remove('is-cooking');
+      btn.focus();
+    }
+    btn.addEventListener('click', open);
+  }
+
+  /* ---------------------------------------------------------- Rezept in den Wochenplan */
+  var PLAN_PAGE = 'bonus-wochenplan.html';
+  var DAYS = [['mo', 'Montag'], ['di', 'Dienstag'], ['mi', 'Mittwoch'], ['do', 'Donnerstag'], ['fr', 'Freitag'], ['sa', 'Samstag'], ['so', 'Sonntag']];
+  var MEALS = [['fruehstueck', 'Frühstück'], ['mittag', 'Mittag'], ['abend', 'Abend']];
+  function planGet(field) { try { return localStorage.getItem('atelier-book:' + PLAN_PAGE + ':' + field) || ''; } catch (e) { return ''; } }
+  function planSet(field, v) { try { localStorage.setItem('atelier-book:' + PLAN_PAGE + ':' + field, v); } catch (e) { /* ignorieren */ } }
+  function planLink(field) { try { return JSON.parse(get('wplan:' + field) || 'null'); } catch (e) { return null; } }
+
+  function initPlanAdd(rec, bar) {
+    var slug = rec.getAttribute('data-recipe');
+    var title = ($('h1', rec) || {}).textContent || '';
+    var btn = mkTool('In den Wochenplan');
+    bar.appendChild(btn);
+    var dlg = null;
+    function slotLabel(f) { var v = planGet(f); return v ? ' (belegt: ' + v + ')' : ''; }
+    function open() {
+      dlg = document.createElement('div');
+      dlg.className = 'wp';
+      dlg.setAttribute('role', 'dialog');
+      dlg.setAttribute('aria-modal', 'true');
+      dlg.setAttribute('aria-labelledby', 'wp-h');
+      var dayOpts = DAYS.map(function (d) { return '<option value="' + d[0] + '">' + d[1] + '</option>'; }).join('');
+      dlg.innerHTML =
+        '<div class="wp__box"><p class="meta" id="wp-h">In den Wochenplan</p><p class="wp__title"></p>' +
+        '<label class="wp__field"><span>Tag</span><select data-wp="day">' + dayOpts + '</select></label>' +
+        '<label class="wp__field"><span>Mahlzeit</span><select data-wp="meal"></select></label>' +
+        '<p class="wp__note" aria-live="polite"></p>' +
+        '<div class="wp__actions"><button type="button" class="tool" data-wp="cancel">Abbrechen</button><button type="button" class="tool tool--main" data-wp="ok">Eintragen</button></div></div>';
+      $('.wp__title', dlg).textContent = title;
+      var day = $('[data-wp="day"]', dlg), meal = $('[data-wp="meal"]', dlg), note = $('.wp__note', dlg);
+      function fillMeals() {
+        var keep = meal.value || 'abend';
+        meal.innerHTML = MEALS.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('');
+        $$('option', meal).forEach(function (o) { o.textContent += slotLabel(day.value + '-' + o.value); });
+        meal.value = keep;
+        var cur = planGet(day.value + '-' + meal.value);
+        note.textContent = cur ? '„' + cur + '“ wird ersetzt.' : '';
+      }
+      day.addEventListener('change', fillMeals);
+      meal.addEventListener('change', fillMeals);
+      fillMeals();
+      dlg.addEventListener('click', function (e) {
+        var k = e.target.getAttribute && e.target.getAttribute('data-wp');
+        if (e.target === dlg || k === 'cancel') { close(); return; }
+        if (k === 'ok') {
+          var f = day.value + '-' + meal.value;
+          planSet(f, title);
+          set('wplan:' + f, JSON.stringify({ s: slug, t: title }));
+          $('.wp__box', dlg).innerHTML = '<p class="meta">Eingetragen</p><p class="wp__title"></p><p class="wp__note"></p>' +
+            '<div class="wp__actions"><button type="button" class="tool" data-wp="cancel">Schließen</button><a class="tool tool--main" href="' + PLAN_PAGE + '">Wochenplan ansehen</a></div>';
+          $('.wp__title', dlg).textContent = title;
+          $('.wp__note', dlg).textContent = DAYS.filter(function (d) { return d[0] === day.value; })[0][1] + ', ' + MEALS.filter(function (m) { return m[0] === meal.value; })[0][1];
+          $('[data-wp="cancel"]', dlg).focus();
+        }
+      });
+      dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+      document.body.appendChild(dlg);
+      day.focus();
+    }
+    function close() { if (dlg) { dlg.parentNode.removeChild(dlg); dlg = null; btn.focus(); } }
+    btn.addEventListener('click', open);
+  }
+
+  /* Auf der Wochenplan-Seite: eingetragene Rezepte als Link, alle auf die Einkaufsliste */
+  function initPlanPage() {
+    var plan = $('.plan');
+    if (PAGE !== PLAN_PAGE || !plan) { return; }
+    var cells = [];
+    $$('.plan__row input[data-persist]', plan).forEach(function (inp) {
+      var f = inp.getAttribute('data-persist');
+      var cell = document.createElement('span');
+      cell.className = 'plan__cell';
+      inp.parentNode.insertBefore(cell, inp);
+      cell.appendChild(inp);
+      var a = document.createElement('a');
+      a.className = 'plan__go';
+      a.textContent = 'Rezept';
+      cell.appendChild(a);
+      function paint() {
+        var l = planLink(f);
+        var ok = !!(l && l.s && inp.value === l.t);
+        a.hidden = !ok;
+        cell.classList.toggle('has-recipe', ok);
+        if (ok) { a.href = 'rezept-' + l.s + '.html'; a.setAttribute('aria-label', l.t + ' öffnen'); }
+      }
+      inp.addEventListener('input', paint);
+      paint();
+      cells.push({ f: f, inp: inp });
+    });
+    var box = document.createElement('div');
+    box.className = 'plan__shop';
+    box.innerHTML = '<button type="button" class="tool">Alle Rezepte dieser Woche auf die Einkaufsliste</button><p class="plan__msg" aria-live="polite"></p>';
+    plan.parentNode.insertBefore(box, plan.nextSibling);
+    var msg = $('.plan__msg', box);
+    $('button', box).addEventListener('click', function () {
+      var slugs = [];
+      cells.forEach(function (c) { var l = planLink(c.f); if (l && l.s && c.inp.value === l.t && slugs.indexOf(l.s) < 0) { slugs.push(l.s); } });
+      if (!slugs.length) {
+        msg.textContent = 'Im Plan steht noch kein Rezept aus dem Buch. Trage Rezepte über „In den Wochenplan“ auf der Rezeptseite ein.';
+        return;
+      }
+      var a = shopSlugs();
+      slugs.forEach(function (s) { if (a.indexOf(s) < 0) { a.push(s); } });
+      saveShop(a);
+      msg.innerHTML = '';
+      msg.appendChild(document.createTextNode(slugs.length + (slugs.length === 1 ? ' Rezept ist' : ' Rezepte sind') + ' auf der Einkaufsliste. '));
+      var go = document.createElement('a');
+      go.href = 'bonus-einkaufsliste.html';
+      go.textContent = 'Einkaufsliste ansehen';
+      msg.appendChild(go);
+    });
+  }
+
+  /* ---------------------------------------------------------- Einkaufsliste teilen */
+  function listText(items) {
+    var lines = ['Einkaufsliste', ''];
+    CATS.forEach(function (cat) {
+      var l = items.filter(function (x) { return x.cat === cat; });
+      if (!l.length) { return; }
+      lines.push(cat);
+      l.forEach(function (x) { lines.push('- ' + x.name + (x.text ? ' (' + x.text + ')' : '')); });
+      lines.push('');
+    });
+    return lines.join('\n').trim();
+  }
+  function listUrl(items) {
+    var g = [];
+    CATS.forEach(function (cat) {
+      var l = items.filter(function (x) { return x.cat === cat; }).map(function (x) { return x.text ? [x.name, x.text] : [x.name]; });
+      if (l.length) { g.push([cat, l]); }
+    });
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, g: g })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return new URL('liste.html', location.href).href.split('#')[0] + '#' + b64;
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { return navigator.clipboard.writeText(t); }
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) { ok(); } else { fail(); } } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  /* ---------------------------------------------------------- Startbildschirm-Hinweis (einmalig, nur Handy/Tablet, im Inhalt) */
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; });
+  function initInstallHint() {
+    if (PAGE !== 'inhalt.html' || get('installhint') === '1') { return; }
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var touch = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 1;
+    if (standalone || !touch) { return; }
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var bar = document.createElement('div');
+    bar.className = 'install-hint';
+    bar.setAttribute('role', 'note');
+    var txt = ios
+      ? 'Tipp: Lege die Edition auf deinen Startbildschirm. In Safari auf das Teilen-Symbol tippen, dann auf „Zum Home-Bildschirm“. So öffnet sie sich wie eine App, auch ohne Internet.'
+      : 'Tipp: Lege die Edition auf deinen Startbildschirm. Im Browser-Menü auf „App installieren“ oder „Zum Startbildschirm hinzufügen“ tippen. So öffnet sie sich wie eine App, auch ohne Internet.';
+    bar.innerHTML = '<p class="install-hint__txt"></p><div class="install-hint__actions"></div>';
+    $('.install-hint__txt', bar).textContent = txt;
+    var acts = $('.install-hint__actions', bar);
+    function done() { set('installhint', '1'); if (bar.parentNode) { bar.parentNode.removeChild(bar); } }
+    if (!ios) {
+      var ins = document.createElement('button');
+      ins.type = 'button'; ins.className = 'install-hint__btn'; ins.textContent = 'Installieren'; ins.hidden = !installEvt;
+      ins.addEventListener('click', function () { if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(done, done); } });
+      window.addEventListener('beforeinstallprompt', function () { ins.hidden = false; });
+      acts.appendChild(ins);
+    }
+    var ok = document.createElement('button');
+    ok.type = 'button'; ok.className = 'install-hint__btn'; ok.textContent = 'Verstanden';
+    ok.addEventListener('click', done);
+    acts.appendChild(ok);
+    document.body.appendChild(bar);
+  }
+
   /* ---------------------------------------------------------- Start */
   function init() {
     initTheme();
@@ -642,7 +1009,10 @@
     initScrollButtons();
     initPaging();
     var rec = $('[data-recipe]');
-    if (rec && rec.classList.contains('split__body')) { initFav(rec); initShopButton(rec); initChecks(rec); initTimers(rec); }
+    initFontSize();
+    if (rec && rec.classList.contains('split__body')) { initFav(rec); initShopButton(rec); initChecks(rec); initTimers(rec); initRecipeTools(rec); }
+    initPlanPage();
+    initInstallHint();
     initShopList();
     initPantry();
     initLexi();

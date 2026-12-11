@@ -1,3 +1,8 @@
+/*
+  EAT SMART. AGE SLOW. – Winter-Edition (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
+*/
 /* ==========================================================================
    DESIGN SYSTEM – Eat smart. Age slow. (Atelier for Food)
    ========================================================================== */
@@ -1679,3 +1684,191 @@ html[data-theme="light"] .bs__num, html[data-theme="light"] .ritual-day__time, h
 
 /* Startseite: Edition-Zeile 25 % groesser (jetzt 20px) */
 .cover__edition { font-size: 20px; }
+
+/* 11.12.: Startseite Schaltfläche, Motto, Vorwort-Abstand, Impressum */
+.cover__name { margin-top: var(--space-4); color: var(--color-sand); text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.cover__btn { margin-top: var(--space-3); padding: .85rem 2.2rem; border: 1px solid rgba(208,184,168,.75); border-radius: 999px; background: rgba(40,17,29,.28); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 10pt; letter-spacing: .28em; transition: background .25s, border-color .25s, color .25s; }
+.cover__btn:hover, .cover__btn:focus-visible { background: rgba(208,184,168,.18); border-color: #fff; color: #fff; }
+.halftitle__brand { white-space: nowrap; }
+@media (max-width: 700px) { .halftitle .halftitle__brand { letter-spacing: .22em; } }
+.halftitle .halftitle__quote { line-height: 1.05; }
+.fw-sign .quote-script { margin-bottom: var(--space-3); }
+.legal__lead { font-family: var(--font-sans); font-weight: 500; font-size: 10pt; letter-spacing: var(--tracking-caps); line-height: 1.8; margin: var(--space-2) 0 var(--space-3); }
+
+/* Platzhalter, bis Rezeptbilder geliefert sind (vor Livegang entfernen) */
+.split__media--pending { display: flex; align-items: center; justify-content: center; background: rgba(208,184,168,.18); min-height: 60vh; }
+.split__media--pending span { font-family: var(--font-sans); font-size: 10pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); }
+.recipe-list__thumb--pending { display: block; background: rgba(208,184,168,.25); }
+
+/* ==========================================================================
+   15. Neue Funktionen (11.12.): Schriftgröße, Kochmodus, Wochenplan, Teilen, Hinweis, Druck
+   ========================================================================== */
+/* 15.1 Schriftgröße: Schalter „Aa“ links neben Hell/Dunkel */
+.theme-toggle { min-width: 5.4rem; text-align: center; }
+.fs-toggle {
+  position: fixed; top: .9rem; right: calc(.9rem + 5.4rem + .4rem); z-index: 70;
+  font-family: var(--font-serif); font-size: 13pt; line-height: 1; color: var(--color-grey);
+  background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: var(--hairline-width) solid var(--hairline-mauve); padding: .32rem .7rem .38rem; cursor: pointer;
+  transition: opacity .3s ease, color .2s ease;
+}
+.fs-toggle { height: 36px; display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+.fs-toggle span { font-size: .78em; align-self: flex-end; padding-bottom: .55em; }
+.fs-toggle:hover, .fs-toggle:focus-visible { color: var(--color-mauve); outline: none; }
+html[data-theme="dark"] .fs-toggle, body.is-dark .fs-toggle { background: rgba(40, 17, 29, .82); color: var(--color-sand); }
+html body.bg-mauve .fs-toggle { background: rgba(133, 88, 111, .85); color: #fff; border-color: rgba(255,255,255,.5); }
+.fs-toggle.is-away { opacity: 0; pointer-events: none; }
+@media (max-width: 768px) { .fs-toggle { top: .6rem; right: calc(.6rem + 5.4rem + .4rem); } }
+/* Text wird vergrößert, Bilder und Rahmen bleiben */
+html[data-fs="2"] body:not(.is-cover) :is(p, li, h1, h2, h3, label, summary, textarea, .tool, .chip, .plan input) { zoom: 1.12; }
+html[data-fs="3"] body:not(.is-cover) :is(p, li, h1, h2, h3, label, summary, textarea, .tool, .chip, .plan input) { zoom: 1.25; }
+html[data-fs] body :is(li, p, summary) :is(p, li, h2, h3, label, .tool, .chip) { zoom: 1; }
+
+/* 15.2 Weitere Werkzeuge im Rezept */
+.tools--more { margin-top: var(--space-1); }
+.tool--main { color: var(--color-white); background: var(--color-mauve); border-color: var(--color-mauve); text-decoration: none; }
+a.tool { text-decoration: none; }
+
+/* 15.3 Kochmodus */
+body.is-cooking { overflow: hidden; }
+.cook {
+  position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column;
+  background: var(--color-white); color: var(--color-black);
+}
+html[data-theme="dark"] .cook { color: var(--color-sand); }
+.cook__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: var(--hairline-width) solid var(--hairline-mauve); }
+.cook__title { font-family: var(--font-sans); font-weight: 500; font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); }
+.cook__close, .cook__btn { font-family: var(--font-sans); font-weight: 500; font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; background: transparent; color: inherit; border: var(--hairline-width) solid var(--hairline-mauve); padding: .7rem 1.1rem; cursor: pointer; }
+.cook__body { flex: 1; overflow-y: auto; padding: clamp(1.5rem, 5vh, 4rem) clamp(1.25rem, 6vw, 6rem); max-width: 60rem; width: 100%; margin: 0 auto; }
+.cook__progress { font-family: var(--font-sans); font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); }
+.cook__step { font-family: var(--font-serif); font-weight: 400; font-size: clamp(26pt, 5vw, 40pt); line-height: 1.1; color: var(--color-mauve); margin-top: var(--space-2); }
+html[data-theme="dark"] .cook__step { color: var(--color-sand); }
+.cook__text { font-family: var(--font-sans); font-weight: 300; font-size: clamp(17pt, 3vw, 24pt); line-height: 1.55; margin-top: var(--space-2); }
+.cook__timers { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: var(--space-3); }
+.cook__timers .timer-btn { font-size: 10pt; padding: .8rem 1.1rem; }
+.cook__ing { margin-top: var(--space-4); border-top: var(--hairline-width) solid var(--hairline-mauve); padding-top: var(--space-2); }
+.cook__ing summary { cursor: pointer; font-family: var(--font-sans); font-weight: 500; font-size: 9pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); }
+.cook__ing .elements { margin-top: var(--space-2); }
+.cook__ing .elements li { font-size: 14pt; }
+.cook__nav { display: flex; justify-content: space-between; gap: var(--space-2); padding: 1rem clamp(1rem, 4vw, 3rem) calc(1rem + env(safe-area-inset-bottom)); border-top: var(--hairline-width) solid var(--hairline-mauve); }
+.cook__btn { flex: 1; max-width: 16rem; padding: 1.1rem; font-size: 10pt; }
+.cook__btn--main { background: var(--color-mauve); border-color: var(--color-mauve); color: #fff; }
+.cook__btn:disabled { opacity: .35; cursor: default; }
+html[data-theme="dark"] .cook .elements li { color: rgba(255,255,255,.8); }
+html[data-theme="dark"] .cook .elements li span:last-child { color: #fff; }
+
+/* 15.4 Wochenplan-Dialog */
+.wp { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(20, 10, 15, .55); }
+.wp__box { width: 100%; max-width: 26rem; background: var(--color-white); color: var(--color-black); padding: var(--space-3); border: var(--hairline-width) solid var(--hairline-mauve); }
+html[data-theme="dark"] .wp__box { color: var(--color-sand); }
+.wp__title { font-family: var(--font-serif); font-size: 20pt; line-height: 1.2; margin: .6rem 0 var(--space-2); color: var(--color-mauve); }
+html[data-theme="dark"] .wp__title { color: var(--color-sand); }
+.wp__field { display: flex; flex-direction: column; gap: .35rem; margin-bottom: var(--space-2); font-family: var(--font-sans); font-size: 8.5pt; font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-grey); }
+.wp__field select { font-family: var(--font-sans); font-size: 12pt; letter-spacing: 0; text-transform: none; padding: .6rem; color: inherit; background: transparent; border: var(--hairline-width) solid var(--hairline-mauve); }
+html[data-theme="dark"] .wp__field select { color: var(--color-sand); }
+html[data-theme="dark"] .wp__field select option { color: #000; }
+.wp__note { font-family: var(--font-sans); font-size: 11pt; color: var(--color-grey); min-height: 1.4em; }
+.wp__actions { display: flex; justify-content: flex-end; gap: var(--space-1); margin-top: var(--space-2); flex-wrap: wrap; }
+
+/* 15.5 Wochenplan-Seite: Rezept-Link und Einkaufsliste */
+.plan__cell { position: relative; display: block; }
+.plan__cell.has-recipe input { padding-right: 4.6rem; color: var(--color-mauve); }
+html[data-theme="dark"] .plan__cell.has-recipe input { color: var(--color-sand); }
+.plan__go { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: var(--font-sans); font-size: 7.5pt; font-weight: 500; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-mauve); border: var(--hairline-width) solid var(--hairline-mauve); padding: .25rem .5rem; text-decoration: none; }
+html[data-theme="dark"] .plan__go { color: var(--color-sand); }
+.plan__go[hidden] { display: none; }
+.plan__shop { margin-top: var(--space-3); }
+.plan__msg { font-family: var(--font-sans); font-size: 11pt; color: var(--color-grey); margin-top: var(--space-1); }
+
+/* 15.6 Einkaufsliste teilen */
+.shoplist__share { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); align-items: center; }
+.shoplist__share[hidden] { display: none; }
+.shoplist__msg { flex-basis: 100%; font-family: var(--font-sans); font-size: 11pt; color: var(--color-grey); min-height: 1.2em; }
+.is-sharedlist .shoplist__actions { margin-top: var(--space-4); }
+
+/* 15.7 Startbildschirm-Hinweis (einmalig im Inhalt, nur Handy/Tablet) */
+.install-hint {
+  position: fixed; left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); z-index: 72;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .9rem 1rem;
+  background: var(--color-plum); color: var(--color-sand); box-shadow: 0 6px 24px rgba(0,0,0,.25);
+}
+.install-hint__txt { flex: 1 1 16rem; font-family: var(--font-sans); font-size: 10pt; line-height: 1.5; }
+.install-hint__actions { display: flex; gap: .5rem; margin-left: auto; }
+.install-hint__btn { font-family: var(--font-sans); font-weight: 500; font-size: 8pt; letter-spacing: var(--tracking-caps); text-transform: uppercase; background: transparent; color: var(--color-sand); border: var(--hairline-width) solid rgba(208,184,168,.6); padding: .55rem .8rem; cursor: pointer; }
+.install-hint__btn[hidden] { display: none; }
+
+/* 15.8 Datenschutz */
+.legal__draft { font-family: var(--font-sans); font-size: 10pt; color: var(--color-mauve); border: var(--hairline-width) dashed var(--color-mauve); padding: .7rem 1rem; margin: var(--space-2) 0 var(--space-3); }
+.legal__list { list-style: disc; padding-left: 1.2rem; margin: .4rem 0 .8rem; }
+
+/* 15.9 Druck: einzelnes Rezept als sauberes A4-Blatt */
+@media print {
+  @page { size: A4; margin: 12mm 0; }
+  html, body { background: #fff !important; color: #000 !important; }
+  html[data-fs] body * { zoom: 1 !important; }
+  .book-close, .theme-toggle, .fs-toggle, .tools, .notes, .split__nav, .page-nav, .timer, .timer-row, .portions input, .cook, .wp, .install-hint, .legal-footer { display: none !important; }
+  .page--split, .split { display: block !important; min-height: 0 !important; }
+  .split__media { position: static !important; height: 55mm !important; width: 100% !important; margin: 0 0 6mm !important; overflow: hidden; }
+  .split__media--pending { display: none !important; }
+  .split__body { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+  .split__body * { color: #000 !important; text-shadow: none !important; }
+  .page-title { font-size: 22pt !important; line-height: 1.15 !important; }
+  .split__body .meta { font-size: 7.5pt !important; }
+  .quote-script { font-size: 15pt !important; }
+  .body-text, .recipe-intro { font-size: 10pt !important; line-height: 1.45 !important; }
+  .split__sec { margin-top: 5mm !important; padding: 0 !important; }
+  .split__h { font-size: 13pt !important; margin-bottom: 2mm !important; }
+  .elements li, .ritual li { font-size: 10pt !important; line-height: 1.4 !important; padding-top: .8mm !important; padding-bottom: .8mm !important; }
+  .elements li.is-checked span { text-decoration: none !important; opacity: 1 !important; }
+  .ritual li { break-inside: avoid; }
+  .portions { font-size: 9pt !important; margin: 0 0 2mm !important; }
+  .portions output { font-size: 12pt !important; }
+  .split__sec:has(.prep-time) { display: block !important; }
+  .prep-time { position: static !important; text-align: left !important; font-size: 9pt !important; margin: 0 0 2mm !important; padding: 0 !important; }
+  .tip { break-inside: avoid; margin-top: 5mm !important; padding: 3mm 4mm !important; border: .3pt solid #999 !important; background: none !important; }
+  .tip p { font-size: 9.5pt !important; }
+}
+html[data-fs="2"] body:not(.is-cover) :is(p, li, h1, h2, h3, span), html[data-fs="3"] body:not(.is-cover) :is(p, li, h1, h2, h3, span) { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+.ritual li > span:last-child, .elements li > span:first-child { min-width: 0; }
+@media (max-width: 900px) { .split__media--pending { min-height: 0; } }
+@media (max-width: 400px) { .book-close { letter-spacing: .1em; padding-left: .6rem; padding-right: .6rem; } }
+
+/* Druck, Feinschliff: eigene Seitenränder (auch bei „Ränder: Keine“), ruhigere Abstände */
+@media print {
+  .split__body { padding: 0 16mm !important; box-sizing: border-box; width: 100% !important; }
+  .split__media { width: calc(100% - 32mm) !important; margin: 0 16mm 6mm !important; height: 62mm !important; }
+  .split__media img { object-position: 50% 50%; }
+  .split__body .meta { margin: 0 0 1.5mm !important; }
+  .page-title { margin: 0 0 2mm !important; }
+  .split__body .quote-script { font-size: 20pt !important; line-height: 1.25 !important; margin: 0 0 2mm !important; }
+  .split__body .body-text.recipe-intro { margin: 0 0 4mm !important; max-width: none !important; }
+  .split__h { letter-spacing: .12em !important; padding-bottom: 1.5mm !important; }
+  .elements { margin: 0 !important; }
+  .elements li { gap: 6mm !important; }
+  .elements li span:last-child { padding-right: 0 !important; }
+  .elements li.elements__sub { padding-top: 2.5mm !important; font-size: 8.5pt !important; }
+  .recipe-note { font-size: 9pt !important; margin-top: 2mm !important; }
+  .ritual li { grid-template-columns: 9mm 1fr !important; gap: 3mm !important; align-items: baseline; }
+  .ritual__num { font-size: 13pt !important; line-height: 1 !important; }
+}
+@media print { :root, html[data-theme] { color-scheme: light !important; background: #fff !important; } }
+@media print { .split__sec:has(> .ritual) { break-before: page; page-break-before: always; margin-top: 0 !important; } }
+@media print { .split__media { height: 52mm !important; } .elements li { padding-top: .45mm !important; padding-bottom: .45mm !important; font-size: 9.5pt !important; } .elements li.elements__sub { padding-top: 2mm !important; } }
+/* Druck: gleiche Ränder oben auf beiden Seiten, unabhängig von der Rand-Einstellung im Druckdialog */
+@media print {
+  @page { size: A4; margin: 0; }
+  .split__media { margin-top: 16mm !important; }
+  .split__sec:has(> .ritual) { padding-top: 18mm !important; }
+}
+/* Abschlussgruß unter jedem Rezept, nur im Ausdruck / PDF */
+.print-sign { display: none; }
+@media print {
+  .print-sign { display: block; text-align: center; margin: 16mm auto 0; padding-top: 10mm; width: 60%; border-top: .3pt solid #999; break-inside: avoid; }
+  .print-sign__hi { font-family: var(--font-serif); font-weight: 400; font-size: 26pt !important; line-height: 1.2; color: #000 !important; margin: 0; }
+  .print-sign__name { font-family: "Great Vibes", cursive; font-size: 30pt !important; line-height: 1.2; color: #000 !important; margin: 3mm 0 0; }
+}
+@media print { .tip .tip__kitchen { display: block; margin-top: 3.5mm !important; } }
+/* Medizinischer Hinweis (Anleitung), ruhig und klein */
+.med-note { margin: var(--space-4) 0 0; padding-top: var(--space-2); border-top: var(--hairline-width) solid var(--hairline-mauve); font-family: var(--font-sans); font-weight: 300; font-size: 10pt; line-height: 1.6; color: var(--color-grey); max-width: 42rem; }
+html[data-theme="dark"] .med-note { color: rgba(247,243,240,.7); }
+@media (min-width: 901px) { .med-note { max-width: none; white-space: nowrap; } }

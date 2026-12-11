@@ -1,3 +1,8 @@
+/*
+  EAT SMART. AGE SLOW. – Winter-Edition (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
+*/
 /* Zutaten aller Rezepte für die Einkaufsliste (Stand 06.12.2026). */
 window.BOOK_RECIPES = {
  "purpur-salat": {
@@ -808,70 +813,82 @@ window.BOOK_RECIPES = {
    }
   ]
  },
- "gefuellte-zucchini": {
-  "t": "Gefüllte runde Zucchini mit Ricotta & Thunfisch",
-  "base": 6,
-  "label": "Zucchini",
+ "polenta": {
+  "t": "Cremige Polenta mit Gemüse-Ragout",
+  "base": 2,
+  "label": "Portionen",
   "items": [
    {
-    "n": "Zucchini, klein und rund",
-    "q": "6",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Ricotta",
-    "q": "250 g",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Thunfisch",
-    "q": "140 g",
+    "n": "Polenta",
+    "q": "100 g",
     "c": "Vorrat & Gewürze",
     "x": 0
-   },
-   {
-    "n": "Ei",
-    "q": "1",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Zwiebel",
-    "q": "½",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Knoblauch",
-    "q": "1 Zehe",
-    "c": "Obst & Gemüse",
-    "x": 0
-   },
-   {
-    "n": "Pecorino",
-    "q": "2 EL",
-    "c": "Frische & Kühlregal",
-    "x": 0
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
-   },
-   {
-    "n": "Salz & Pfeffer",
-    "q": "",
-    "c": "Vorrat & Gewürze",
-    "x": 1
    },
    {
     "n": "Olivenöl",
-    "q": "nach Bedarf",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Spitzpaprika, klein",
+    "q": "3",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Zucchini",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Zwiebeln, groß",
+    "q": "2",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Knoblauchzehe",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Tomatenmark",
+    "q": "1 EL",
     "c": "Vorrat & Gewürze",
     "x": 0
+   },
+   {
+    "n": "Balsamico",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Gemüsebrühe",
+    "q": "ca. 150 ml",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Borlotti-Bohnen, gegart",
+    "q": "150 g",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Petersilie, frisch",
+    "q": "",
+    "c": "Obst & Gemüse",
+    "x": 1
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
    }
   ]
  },
@@ -1715,6 +1732,91 @@ window.BOOK_RECIPES = {
    {
     "n": "Salz",
     "q": "eine Prise",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   }
+  ]
+ },
+ "lauch-quiche": {
+  "t": "Lauch-Quiche mit Kartoffelboden",
+  "base": 1,
+  "label": "Quiche",
+  "items": [
+   {
+    "n": "Kartoffeln, vorwiegend festkochend",
+    "q": "450–500 g",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Lauch",
+    "q": "2 Stangen",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Knoblauchzehe",
+    "q": "1",
+    "c": "Obst & Gemüse",
+    "x": 0
+   },
+   {
+    "n": "Thymian",
+    "q": "",
+    "c": "Obst & Gemüse",
+    "x": 1
+   },
+   {
+    "n": "Eier",
+    "q": "2",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Skyr oder griechischer Joghurt",
+    "q": "90 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Gruyère, gerieben",
+    "q": "60 g",
+    "c": "Frische & Kühlregal",
+    "x": 0
+   },
+   {
+    "n": "Dijon-Senf",
+    "q": "1 TL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Hefeflocken (optional)",
+    "q": "1 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Haselnüsse",
+    "q": "1–2 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Olivenöl",
+    "q": "2–3 EL",
+    "c": "Vorrat & Gewürze",
+    "x": 0
+   },
+   {
+    "n": "Salz & Pfeffer",
+    "q": "",
+    "c": "Vorrat & Gewürze",
+    "x": 1
+   },
+   {
+    "n": "Muskat",
+    "q": "",
     "c": "Vorrat & Gewürze",
     "x": 1
    }

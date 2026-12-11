@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  EAT SMART. AGE SLOW. – Winter-Edition, eine Rezeptedition von Martina Caldi (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  Code und technische Umsetzung © 2026 Stefan Schlegel. Alle Rechte vorbehalten.
+  Inhalte, Texte, Rezepte und Bildkonzept © 2026 Martina Caldi – Atelier for Food.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Martina Caldi (Inhalte), Stefan Schlegel (technische Konzeption und Entwicklung)">
+  <meta name="copyright" content="© 2026 Martina Caldi – Atelier for Food; Code © 2026 Stefan Schlegel">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einkaufsliste – EAT SMART. AGE SLOW.</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preload" href="fonts/cormorant-garamond-normal-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-normal-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css?v=99">
+  <link rel="stylesheet" href="css/design-system.css?v=99">
+  <meta name="theme-color" content="#28111d">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <script src="js/theme.js?v=99"></script>
+</head>
+<body data-type="leise" class="is-sharedlist">
+<script src="js/theme-body.js?v=99"></script>
+  <div class="page">
+    <main class="page__inner">
+      <p class="meta">Eat smart. Age slow.</p>
+      <h1 class="page-title">Einkaufsliste</h1>
+      <div class="shoplist" data-shared hidden>
+        <p class="body-text page-lead">Diese Liste wurde mit dir geteilt. Tippe auf einen Eintrag, um ihn abzuhaken. Die Häkchen bleiben auf diesem Gerät gespeichert.</p>
+        <div class="shoplist__groups" data-groups></div>
+        <div class="shoplist__actions"><button type="button" class="chip" data-reset>Häkchen zurücksetzen</button></div>
+      </div>
+      <p class="body-text" data-none hidden>Dieser Link enthält keine Einkaufsliste. Bitte lass dir den Link noch einmal schicken.</p>
+      <noscript><p class="body-text">Für die Liste wird JavaScript benötigt.</p></noscript>
+    </main>
+  </div>
+<script src="js/liste.js?v=99" defer></script>
+</body>
+</html>

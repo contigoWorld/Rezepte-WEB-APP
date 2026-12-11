@@ -1,5 +1,10 @@
+/*
+  EAT SMART. AGE SLOW. – Winter-Edition (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
+*/
 /* Service Worker: Offline-Modus. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261207-v86-vorwort';
+const VERSION = 'atelier-book-20261211-v99-impressum';
 const CORE = [
  "./",
  "./index.html",
@@ -11,6 +16,8 @@ const CORE = [
  "./bonus-wochenplan.html",
  "./bonus-wochenritual.html",
  "./impressum.html",
+ "./datenschutz.html",
+ "./liste.html",
  "./inhalt.html",
  "./kapitel-1.html",
  "./kapitel-2.html",
@@ -27,7 +34,8 @@ const CORE = [
  "./rezept-comfort-soup.html",
  "./rezept-dinkel-kuerbis-salat.html",
  "./rezept-farinata.html",
- "./rezept-gefuellte-zucchini.html",
+ "./rezept-polenta.html",
+ "./rezept-lauch-quiche.html",
  "./rezept-granatapfel-tart.html",
  "./rezept-green-longevity.html",
  "./rezept-kalettes-salat.html",
@@ -55,6 +63,7 @@ const CORE = [
  "./fonts/great-vibes-normal-400.woff2",
  "./fonts/montserrat-italic-300.woff2",
  "./fonts/montserrat-normal-300.woff2",
+ "./js/liste.js",
  "./js/app.js",
  "./js/book.js",
  "./js/lib.js",
@@ -81,7 +90,6 @@ const CORE = [
  "./images/rezept-brombeer-rote-bete-drink.jpg",
  "./images/rezept-comfort-soup.jpg",
  "./images/rezept-dinkel-kuerbis-salat.jpg",
- "./images/rezept-gefuellte-zucchini.jpg",
  "./images/rezept-granatapfel-tart.jpg",
  "./images/rezept-green-longevity.jpg",
  "./images/rezept-kalettes-salat.jpg",
@@ -112,7 +120,6 @@ const CORE = [
  "./images/thumb-brombeer-rote-bete-drink.jpg",
  "./images/thumb-comfort-soup.jpg",
  "./images/thumb-dinkel-kuerbis-salat.jpg",
- "./images/thumb-gefuellte-zucchini.jpg",
  "./images/thumb-granatapfel-tart.jpg",
  "./images/thumb-green-longevity.jpg",
  "./images/thumb-kalettes-salat.jpg",
@@ -136,7 +143,7 @@ const CORE = [
  "./images/vorwort-fenster.jpg",
  "./images/vorwort-garten.jpg",
  "./images/vorwort-kueche.jpg",
- "./images/wissen-longevity-v2.jpg"
+ "./images/wissen-longevity-portrait.jpg"
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

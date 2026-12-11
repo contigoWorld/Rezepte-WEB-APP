@@ -1,3 +1,8 @@
+/*
+  EAT SMART. AGE SLOW. – Winter-Edition (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
+*/
 /* Reine Hilfsfunktionen (ohne DOM): Mengen skalieren, Zeiten erkennen. */
 (function (root) {
   'use strict';
