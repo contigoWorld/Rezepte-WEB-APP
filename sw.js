@@ -3,8 +3,8 @@
   Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
 */
-/* Service Worker: Offline-Modus. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261211-v99-impressum';
+/* Service Worker: Offline-Modus. Seiten kommen online immer frisch vom Server (Tor), offline aus dem Cache. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
+const VERSION = 'atelier-book-20261211-v106-test';
 const CORE = [
  "./",
  "./index.html",
@@ -18,6 +18,7 @@ const CORE = [
  "./impressum.html",
  "./datenschutz.html",
  "./liste.html",
+ "./konto.html",
  "./inhalt.html",
  "./kapitel-1.html",
  "./kapitel-2.html",
@@ -64,6 +65,8 @@ const CORE = [
  "./fonts/montserrat-italic-300.woff2",
  "./fonts/montserrat-normal-300.woff2",
  "./js/liste.js",
+ "./js/sync.js",
+ "./js/zugang.js",
  "./js/app.js",
  "./js/book.js",
  "./js/lib.js",
@@ -91,22 +94,22 @@ const CORE = [
  "./images/rezept-comfort-soup.jpg",
  "./images/rezept-dinkel-kuerbis-salat.jpg",
  "./images/rezept-granatapfel-tart.jpg",
- "./images/rezept-green-longevity.jpg",
- "./images/rezept-kalettes-salat.jpg",
+ "./images/rezept-green-longevity-v2.jpg",
+ "./images/rezept-kalettes-salat-v2.jpg",
  "./images/rezept-karotten-fenchel-salat.jpg",
  "./images/rezept-kohlrabi-suesskartoffel-curry.jpg",
- "./images/rezept-ligurische-farinata.jpg",
+ "./images/rezept-ligurische-farinata-v2.jpg",
  "./images/rezept-linsen-dal.jpg",
  "./images/rezept-linsen-dal.png",
  "./images/rezept-longevity-confection-v2.jpg",
  "./images/rezept-ofen-rosenkohl.jpg",
  "./images/rezept-omega-glow.jpg",
- "./images/rezept-parmigiana-beluga.jpg",
- "./images/rezept-purpur-salat.jpg",
+ "./images/rezept-parmigiana-beluga-v2.jpg",
+ "./images/rezept-purpur-salat-v2.jpg",
  "./images/rezept-quinoa-pfanne.jpg",
  "./images/rezept-radicchio-fenchel.jpg",
  "./images/rezept-rainbow-fusion.jpg",
- "./images/rezept-rainbow-salat.jpg",
+ "./images/rezept-rainbow-salat-v2.jpg",
  "./images/rezept-ribollita.jpg",
  "./images/rezept-rote-bete-gulasch.jpg",
  "./images/rezept-ruby-silk.jpg",
@@ -121,21 +124,25 @@ const CORE = [
  "./images/thumb-comfort-soup.jpg",
  "./images/thumb-dinkel-kuerbis-salat.jpg",
  "./images/thumb-granatapfel-tart.jpg",
- "./images/thumb-green-longevity.jpg",
- "./images/thumb-kalettes-salat.jpg",
+ "./images/thumb-green-longevity-v2.jpg",
+ "./images/thumb-kalettes-salat-v2.jpg",
  "./images/thumb-karotten-fenchel-salat.jpg",
  "./images/thumb-kohlrabi-suesskartoffel-curry.jpg",
- "./images/thumb-ligurische-farinata.jpg",
+ "./images/thumb-ligurische-farinata-v2.jpg",
  "./images/thumb-linsen-dal.jpg",
  "./images/thumb-longevity-confection.jpg",
  "./images/thumb-ofen-rosenkohl.jpg",
  "./images/thumb-omega-glow.jpg",
- "./images/thumb-parmigiana-beluga.jpg",
- "./images/thumb-purpur-salat.jpg",
+ "./images/thumb-parmigiana-beluga-v2.jpg",
+ "./images/thumb-purpur-salat-v2.jpg",
  "./images/thumb-quinoa-pfanne.jpg",
  "./images/thumb-radicchio-fenchel.jpg",
  "./images/thumb-rainbow-fusion.jpg",
- "./images/thumb-rainbow-salat.jpg",
+ "./images/thumb-rainbow-salat-v2.jpg",
+ "./images/rezept-polenta.jpg",
+ "./images/thumb-polenta.jpg",
+ "./images/rezept-lauch-quiche.jpg",
+ "./images/thumb-lauch-quiche.jpg",
  "./images/thumb-ribollita.jpg",
  "./images/thumb-rote-bete-gulasch.jpg",
  "./images/thumb-ruby-silk.jpg",
@@ -158,6 +165,21 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') { return; }
   var url = new URL(req.url);
   if (url.origin === location.origin) {
+    // Server-Endpunkte und Zugangsseiten nie aus dem Cache.
+    if (url.pathname.indexOf('/api/') !== -1 || /\/(tor|einloesen)\.html$/.test(url.pathname)) { return; }
+    // Seiten: zuerst das Netz (dort prüft das Tor die Anmeldung), offline aus dem Cache.
+    if (req.mode === 'navigate') {
+      e.respondWith(fetch(req).then(function (res) {
+        if (res.ok && !res.redirected && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(VERSION).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || caches.match('./index.html'); });
+      }));
+      return;
+    }
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       return hit || fetch(req).then(function (res) {
         var copy = res.clone();

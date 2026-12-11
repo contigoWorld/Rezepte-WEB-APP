@@ -1,0 +1,5 @@
+# Nur die Endpunkte sind erreichbar; Konfiguration, Bibliothek, Daten und Vorlagen nicht.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(lib|_data|assets)(/|$) - [R=404,L]
+RewriteRule ^(config\.php|config\.example\.php|dev-router\.php)$ - [R=404,L]

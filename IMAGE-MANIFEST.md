@@ -1,4 +1,4 @@
-# Bild-Manifest – Atelier for Food (Stand 23.11.2026)
+# Bild-Manifest – Atelier for Food (Stand 11.12.2026)
 
 | Bild | Größe | Verwendet in |
 |---|---|---|
@@ -13,17 +13,17 @@
 | rezept-comfort-soup.jpg | 290 KB | rezept-comfort-soup.html |
 | rezept-gefuellte-zucchini.jpg | 389 KB | rezept-gefuellte-zucchini.html |
 | rezept-gnudi.jpg | 413 KB | rezept-gnudi.html |
-| rezept-green-longevity.jpg | 527 KB | inhalt.html, rezept-green-longevity.html |
-| rezept-kalettes-salat.jpg | 356 KB | rezept-kalettes-salat.html |
+| rezept-green-longevity-v2.jpg | 281 KB | inhalt.html, rezept-green-longevity.html |
+| rezept-kalettes-salat-v2.jpg | 371 KB | rezept-kalettes-salat.html |
 | rezept-karotten-fenchel-salat.jpg | 257 KB | rezept-karotten-fenchel-salat.html |
 | rezept-kohlrabi-asia-salat.jpg | 314 KB | rezept-kohlrabi-asia-salat.html |
 | rezept-kohlrabi-suesskartoffel-curry.jpg | 326 KB | rezept-kohlrabi-suesskartoffel-curry.html |
-| rezept-ligurische-farinata.jpg | 281 KB | rezept-farinata.html |
+| rezept-ligurische-farinata-v2.jpg | 248 KB | rezept-farinata.html |
 | rezept-linsen-dal.jpg | 397 KB | rezept-linsen-dal.html |
 | rezept-longevity-confection-v2.jpg | 146 KB | rezept-longevity-confection.html |
 | rezept-ofen-rosenkohl.jpg | 537 KB | rezept-ofen-rosenkohl.html |
-| rezept-parmigiana-beluga.jpg | 273 KB | rezept-parmigiana-beluga.html |
-| rezept-purpur-salat.jpg | 420 KB | rezept-purpur-salat.html |
+| rezept-parmigiana-beluga-v2.jpg | 299 KB | rezept-parmigiana-beluga.html |
+| rezept-purpur-salat-v2.jpg | 295 KB | rezept-purpur-salat.html |
 | rezept-quinoa-bowl.jpg | 553 KB | inhalt.html, rezept-quinoa-bowl.html |
 | rezept-radicchio-fenchel.jpg | 344 KB | rezept-radicchio-fenchel.html |
 | rezept-raspberry-bliss.jpg | 251 KB | rezept-raspberry-bliss.html |
@@ -38,16 +38,16 @@
 | thumb-comfort-soup.jpg | 31 KB | inhalt.html |
 | thumb-gefuellte-zucchini.jpg | 36 KB | inhalt.html |
 | thumb-gnudi.jpg | 38 KB | inhalt.html |
-| thumb-kalettes-salat.jpg | 32 KB | inhalt.html |
+| thumb-kalettes-salat-v2.jpg | 36 KB | inhalt.html |
 | thumb-karotten-fenchel-salat.jpg | 25 KB | inhalt.html |
 | thumb-kohlrabi-asia-salat.jpg | 32 KB | inhalt.html |
 | thumb-kohlrabi-suesskartoffel-curry.jpg | 29 KB | inhalt.html |
-| thumb-ligurische-farinata.jpg | 29 KB | inhalt.html |
+| thumb-ligurische-farinata-v2.jpg | 33 KB | inhalt.html |
 | thumb-linsen-dal.jpg | 36 KB | inhalt.html |
 | thumb-longevity-confection.jpg | 25 KB | inhalt.html |
 | thumb-ofen-rosenkohl.jpg | 42 KB | inhalt.html |
-| thumb-parmigiana-beluga.jpg | 26 KB | inhalt.html |
-| thumb-purpur-salat.jpg | 37 KB | inhalt.html |
+| thumb-parmigiana-beluga-v2.jpg | 35 KB | inhalt.html |
+| thumb-purpur-salat-v2.jpg | 35 KB | inhalt.html |
 | thumb-radicchio-fenchel.jpg | 32 KB | inhalt.html |
 | thumb-rahmensuppe.jpg | 30 KB | inhalt.html |
 | thumb-raspberry-bliss.jpg | 23 KB | inhalt.html |
@@ -60,3 +60,10 @@
 | vorwort-kueche.jpg | 344 KB | vorwort.html |
 | wissen-koerper.jpg | 225 KB | wissen-koerper.html |
 | wissen-longevity-v2.jpg | 237 KB | wissen-longevity.html |
+| rezept-polenta.jpg | 288 KB | rezept-polenta.html |
+| thumb-polenta.jpg | 32 KB | inhalt.html |
+| rezept-rainbow-salat-v2.jpg | 260 KB | rezept-rainbow-salat.html |
+| thumb-rainbow-salat-v2.jpg | 36 KB | inhalt.html |
+| thumb-green-longevity-v2.jpg | 32 KB | inhalt.html |
+| rezept-lauch-quiche.jpg | 376 KB | rezept-lauch-quiche.html |
+| thumb-lauch-quiche.jpg | 40 KB | inhalt.html |

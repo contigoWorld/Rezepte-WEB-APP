@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  EAT SMART. AGE SLOW. – Winter-Edition, eine Rezeptedition von Martina Caldi (Atelier for Food)
+  Technische Konzeption und Entwicklung: Stefan Schlegel, contigo World (www.contigo.world)
+  Code und technische Umsetzung © 2026 Stefan Schlegel. Alle Rechte vorbehalten.
+  Inhalte, Texte, Rezepte und Bildkonzept © 2026 Martina Caldi – Atelier for Food.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein Zugang – EAT SMART. AGE SLOW.</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="fonts/fonts.css?v=105">
+  <link rel="stylesheet" href="css/design-system.css?v=105">
+  <meta name="theme-color" content="#28111d">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <script src="js/theme.js?v=105"></script>
+</head>
+<body data-type="leise" data-zugang="konto">
+<script src="js/theme-body.js?v=105"></script>
+  <div class="page">
+  <main class="page__inner legal account">
+    <p class="meta">Mein Zugang</p>
+    <h1 class="page-title">Deine Edition</h1>
+    <p class="account__who" data-who>&nbsp;</p>
+
+    <section class="legal__sec account__sec">
+      <h3>Deine Geräte</h3>
+      <p class="account__note">Die Edition lässt sich auf zwei Geräten nutzen. Favoriten, Listen und Wochenplan werden zwischen beiden abgeglichen.</p>
+      <ul class="account__devices" data-devices></ul>
+      <p class="account__sync" data-sync-status></p>
+    </section>
+
+    <section class="legal__sec account__sec">
+      <button type="button" class="tool" data-action="logout">Auf diesem Gerät abmelden</button>
+      <p class="gate__msg" role="status" aria-live="polite" hidden></p>
+    </section>
+
+  </main>
+    <nav class="page-nav" aria-label="Seitennavigation">
+      <a href="inhalt.html" class="prev">&larr; Inhalt</a>
+    </nav>
+  </div>
+  <footer class="legal-footer"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/sync.js?v=105"></script>
+<script src="js/zugang.js?v=105" defer></script>
+</body>
+</html>

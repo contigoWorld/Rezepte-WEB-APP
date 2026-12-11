@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  Vorlage für das Hintergrundmotiv der Geschenkkarte (A5 quer).
+  1 pt im PDF = 2 px hier. Code und Einlöse-Adresse setzt api/lib/giftcard.php als Text darauf
+  (Code-Grundlinie 600 px, Adresse 704 px von oben, Mitte der rechten Hälfte bei x = 893 px).
+  Erzeugen: _tools/geschenkkarte-rendern.sh
+-->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1190px; height: 839px; overflow: hidden; background: #28111d; }
+  .card { position: relative; width: 1190px; height: 839px; display: flex; }
+  .photo { width: 595px; height: 839px; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; filter: brightness(.92); }
+  .panel { position: relative; width: 595px; height: 839px; color: #f3e9e4; text-align: center; }
+  .abs { position: absolute; left: 0; right: 0; }
+  .title { top: 86px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 46px; letter-spacing: .08em; line-height: 1.05; }
+  .edition { top: 210px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: .34em; text-transform: uppercase; color: #d0b8a8; }
+  .script { top: 262px; font-family: 'Great Vibes', cursive; font-size: 58px; color: #f3e9e4; }
+  .lines { top: 378px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; color: #d0b8a8; }
+  .line { display: flex; align-items: flex-end; justify-content: center; gap: 16px; margin-bottom: 34px; }
+  .line span:last-child { display: inline-block; width: 300px; border-bottom: 1px solid rgba(208,184,168,.55); height: 22px; }
+  .label { top: 524px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: .34em; text-transform: uppercase; color: #d0b8a8; }
+  .frame { top: 552px; left: 113px; right: 113px; height: 76px; border: 1px solid rgba(208,184,168,.55); }
+  .redeem { top: 668px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: #d0b8a8; }
+  .author { top: 762px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; letter-spacing: .12em; color: #f3e9e4; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="photo"><img src="../images/cover.jpg" alt=""></div>
+    <div class="panel">
+      <div class="abs title">EAT SMART.<br>AGE SLOW.</div>
+      <div class="abs edition">Winter &middot; Edition 01</div>
+      <div class="abs script">Ein Geschenk für dich</div>
+      <div class="abs lines">
+        <div class="line"><span>Für</span><span></span></div>
+        <div class="line"><span>Von</span><span></span></div>
+      </div>
+      <div class="abs label">Dein Geschenkcode</div>
+      <div class="abs frame"></div>
+      <div class="abs redeem">Einlösen unter</div>
+      <div class="abs author">Martina Caldi</div>
+    </div>
+  </div>
+</body>
+</html>

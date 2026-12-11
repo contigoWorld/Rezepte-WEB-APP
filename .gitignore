@@ -2,3 +2,7 @@
 _archive_unused/
 _fuer-martina/
 _uebergabe/
+
+# Zugang: Zugangsdaten und lokale Testdaten nie ins Repo
+api/config.php
+api/_data/
