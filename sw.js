@@ -4,7 +4,7 @@
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
 */
 /* Service Worker: Offline-Modus. Seiten kommen online immer frisch vom Server (Tor), offline aus dem Cache. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261212-v112-bildnamen';
+const VERSION = 'atelier-book-20261212-v113-nur-gute-antworten';
 const CORE = [
  "./",
  "./index.html",
@@ -179,15 +179,18 @@ self.addEventListener('fetch', function (e) {
     }
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
       return hit || fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(VERSION).then(function (c) { c.put(req, copy); });
+        // Nur erfolgreiche Antworten merken, sonst bliebe ein kurzzeitig fehlendes Bild dauerhaft leer.
+        if (res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(VERSION).then(function (c) { c.put(req, copy); });
+        }
         return res;
       }).catch(function () { return caches.match('./index.html'); });
     }));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(caches.open(VERSION).then(function (c) {
       return c.match(req).then(function (hit) {
-        var net = fetch(req).then(function (res) { c.put(req, res.clone()); return res; }).catch(function () { return hit; });
+        var net = fetch(req).then(function (res) { if (res.ok) { c.put(req, res.clone()); } return res; }).catch(function () { return hit; });
         return hit || net;
       });
     }));
