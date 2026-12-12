@@ -23,6 +23,34 @@
     el.hidden = !text;
     el.classList.toggle('gate__msg--ok', !!ok);
   }
+  // Nach dem Absenden: Formular ausblenden, ruhige Bestätigung zeigen.
+  function showDone(form, opt) {
+    var box = document.querySelector('[data-done]');
+    if (!box) { return; }
+    var hideEls = [form].concat([].slice.call(document.querySelectorAll('.gate__script, .gate__panel > .cover__author')));
+    box.querySelector('[data-done-title]').textContent = opt.title;
+    var t = box.querySelector('[data-done-text]');
+    t.textContent = '';
+    opt.lines.forEach(function (line) {
+      var p = document.createElement('p');
+      line.forEach(function (part) {
+        if (part === '\n') { p.appendChild(document.createElement('br')); return; }
+        if (typeof part === 'object') { var s = document.createElement('strong'); s.textContent = part.b; p.appendChild(s); return; }
+        p.appendChild(document.createTextNode(part));
+      });
+      t.appendChild(p);
+    });
+    var c = box.querySelector('[data-done-close]');
+    c.textContent = opt.close || ''; c.hidden = !opt.close;
+    hideEls.forEach(function (el) { el.hidden = true; });
+    box.hidden = false;
+    box.querySelector('[data-done-back]').onclick = function () {
+      box.hidden = true;
+      hideEls.forEach(function (el) { el.hidden = false; });
+      var first = form.querySelector('input'); if (first) { first.focus(); }
+    };
+    window.scrollTo(0, 0);
+  }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
   // Offline-Kopie und Service Worker entfernen (nach Abmelden oder wenn kein Zugang besteht).
@@ -65,7 +93,10 @@
       setBusy(form, true); say(msg, '');
       post(API + 'login.php', { email: email, edition: ED }).then(function (d) {
         if (d.ok) {
-          say(msg, 'Schau in dein Postfach: Wir haben dir eine E-Mail mit dem Knopf „Edition öffnen“ geschickt. Kommt nichts an, prüfe bitte den Spam-Ordner und ob es die Adresse ist, mit der du gekauft hast.', true);
+          showDone(form, { title: 'Fast geschafft.', lines: [
+            ['Wir haben dir eine E-Mail geschickt, an', '\n', { b: email }],
+            ['Klick darin auf „Edition öffnen“,', '\n', 'und schon bist du in deiner Edition.']
+          ] });
         } else if (d.error === 'rate') {
           say(msg, 'Es wurden schon mehrere E-Mails angefordert. Bitte versuche es in einer Stunde noch einmal.');
         } else {
@@ -96,14 +127,17 @@
       setBusy(rf, true); say(rmsg, '');
       post(API + 'einloesen.php', { code: code, email: email, edition: ED }).then(function (d) {
         if (d.ok) {
-          say(rmsg, 'Eingelöst. Wir haben dir eine E-Mail an ' + email + ' geschickt. Tippe darin auf „Edition öffnen“.', true);
+          showDone(rf, { title: 'Wie schön, dass du da bist.', close: 'Viel Freude beim Kochen.\nMartina', lines: [
+            ['Dein Geschenkgutschein ist registriert.', '\n', 'Wir haben dir gerade eine E-Mail geschickt, an', '\n', { b: email }],
+            ['Klick darin auf „Edition öffnen“,', '\n', 'und schon gehört die Winter-Edition dir.']
+          ] });
           rf.reset();
         } else if (d.error === 'code') {
-          say(rmsg, 'Diesen Geschenkcode kennen wir nicht. Bitte prüfe die Schreibweise.');
+          say(rmsg, 'Diesen Code finden wir leider nicht. Magst du ihn noch einmal mit der Karte vergleichen?');
         } else if (d.error === 'used') {
-          say(rmsg, 'Dieser Geschenkcode wurde bereits eingelöst.');
+          say(rmsg, 'Dieser Code wurde schon eingelöst. Hast du die E-Mail vielleicht schon bekommen? Schau einmal in deinem Postfach nach.');
         } else if (d.error === 'has_access') {
-          say(rmsg, 'Zu dieser Adresse gehört diese Edition schon. Melde dich einfach an; der Code bleibt gültig und kann weitergeschenkt werden.');
+          say(rmsg, 'Diese Edition gehört dir bereits. Dein Code bleibt gültig, du kannst ihn gern weiterverschenken.');
         } else if (d.error === 'rate') {
           say(rmsg, 'Zu viele Versuche. Bitte versuche es in einer Stunde noch einmal.');
         } else {

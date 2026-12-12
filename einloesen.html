@@ -14,14 +14,14 @@
   <link rel="preload" href="fonts/cormorant-garamond-normal-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/montserrat-normal-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/great-vibes-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts/fonts.css?v=106">
-  <link rel="stylesheet" href="css/design-system.css?v=106">
+  <link rel="stylesheet" href="fonts/fonts.css?v=108">
+  <link rel="stylesheet" href="css/design-system.css?v=108">
   <meta name="theme-color" content="#28111d">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
-  <script src="js/theme.js?v=106"></script>
+  <script src="js/theme.js?v=108"></script>
 </head>
 <body class="is-cover" data-zugang="einloesen">
-<script src="js/theme-body.js?v=106"></script>
+<script src="js/theme-body.js?v=108"></script>
   <main class="cover gate">
     <img class="cover__bg" src="./images/cover.jpg" alt="" style="object-position:50% 35%">
     <div class="cover__content gate__panel">
@@ -37,10 +37,16 @@
         <button class="cover__btn gate__btn" type="submit">Einlösen</button>
         <p class="gate__msg" role="status" aria-live="polite" hidden></p>
       </form>
+      <div class="gate__done" data-done role="status" aria-live="polite" hidden>
+        <p class="gate__done-script" data-done-title></p>
+        <div class="gate__done-text" data-done-text></div>
+        <p class="gate__done-close" data-done-close hidden></p>
+        <p class="gate__done-hint">Keine E-Mail da? Schau kurz im Spam-Ordner nach.<br><button type="button" class="gate__done-back" data-done-back>Andere Adresse eingeben</button></p>
+      </div>
 
       <p class="gate__legal gate__legal--quiet"><a href="impressum.html">Impressum</a> <span aria-hidden="true">&middot;</span> <a href="datenschutz.html">Datenschutz</a></p>
     </div>
   </main>
-<script src="js/zugang.js?v=106" defer></script>
+<script src="js/zugang.js?v=108" defer></script>
 </body>
 </html>

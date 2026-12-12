@@ -4,7 +4,7 @@
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
 */
 /* Service Worker: Offline-Modus. Seiten kommen online immer frisch vom Server (Tor), offline aus dem Cache. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261212-v109-quinoa-bild';
+const VERSION = 'atelier-book-20261212-v111-bestaetigung';
 const CORE = [
  "./",
  "./index.html",

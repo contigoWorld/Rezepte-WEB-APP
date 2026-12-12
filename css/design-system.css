@@ -1982,3 +1982,18 @@ html[data-theme="dark"] .med-note { color: rgba(247,243,240,.7); }
 /* Weniger Luft zwischen Werkzeugen und Zeitleiste */
 .split__sec:has(.prep-time) { margin-top: var(--space-3) !important; }
 @media (max-width: 768px) { .split__sec:has(.prep-time) { margin-top: var(--space-3) !important; } }
+
+/* Bestätigung nach Anmelden / Einlösen: Formular weg, ruhiger Text */
+.gate__done { margin: var(--space-4) auto 0; max-width: 30rem; text-align: center; animation: gate-done-in .9s ease both; }
+.gate__done[hidden] { display: none; }
+.gate__done-script { margin: 0; font-family: "Great Vibes", cursive; font-size: 34pt; line-height: 1.2; color: #f3e9e4; text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+.gate__done-text { margin-top: var(--space-2); }
+.gate__done-text p { margin: 0 0 1.1rem; font-family: var(--font-sans); font-weight: 300; font-size: 11.5pt; line-height: 1.75; color: rgba(255,255,255,.9); text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+.gate__done-text strong { font-weight: 400; color: #fff; letter-spacing: .02em; }
+.gate__done-close { margin: var(--space-2) 0 0; font-family: "Great Vibes", cursive; font-size: 22pt; color: #e8d6c8; text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+.gate__done-hint { margin: var(--space-3) 0 0; font-family: var(--font-sans); font-weight: 300; font-size: 9pt; line-height: 1.8; letter-spacing: .02em; color: rgba(255,255,255,.62); text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.gate__done-back { margin-top: .2rem; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); cursor: pointer; }
+.gate__done-back:hover { color: #fff; }
+@keyframes gate-done-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gate__done { animation: none; } }
+.gate__done-close { white-space: pre-line; line-height: 1.35; }
