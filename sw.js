@@ -4,7 +4,7 @@
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
 */
 /* Service Worker: Offline-Modus. Seiten kommen online immer frisch vom Server (Tor), offline aus dem Cache. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261211-v108-winter-ordner';
+const VERSION = 'atelier-book-20261212-v109-quinoa-bild';
 const CORE = [
  "./",
  "./index.html",
@@ -105,7 +105,7 @@ const CORE = [
  "./images/rezept-omega-glow.jpg",
  "./images/rezept-parmigiana-beluga-v2.jpg",
  "./images/rezept-purpur-salat-v2.jpg",
- "./images/rezept-quinoa-pfanne.jpg",
+ "./images/rezept-quinoa-pfanne-2.jpg",
  "./images/rezept-radicchio-fenchel.jpg",
  "./images/rezept-rainbow-fusion.jpg",
  "./images/rezept-rainbow-salat-v2.jpg",
@@ -134,7 +134,7 @@ const CORE = [
  "./images/thumb-omega-glow.jpg",
  "./images/thumb-parmigiana-beluga-v2.jpg",
  "./images/thumb-purpur-salat-v2.jpg",
- "./images/thumb-quinoa-pfanne.jpg",
+ "./images/thumb-quinoa-pfanne-2.jpg",
  "./images/thumb-radicchio-fenchel.jpg",
  "./images/thumb-rainbow-fusion.jpg",
  "./images/thumb-rainbow-salat-v2.jpg",
