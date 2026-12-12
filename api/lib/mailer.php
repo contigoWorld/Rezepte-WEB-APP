@@ -4,7 +4,7 @@
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten.
 
   Mailversand ohne Zusatzbibliothek: SMTP mit STARTTLS (Port 587) oder SSL (Port 465) und Anmeldung.
-  Im Modus 'file' werden Mails nur als .eml-Datei in api/_data/mails/ abgelegt (zum Testen).
+  Im Modus 'file' werden Mails nur als .eml-Datei in private/data/mails/ (lokal api/_data/mails/) abgelegt (zum Testen).
 */
 declare(strict_types=1);
 
@@ -67,7 +67,7 @@ function send_mail(string $to, string $subject, string $text, string $html, ?arr
     $message = implode("\r\n", $headers) . "\r\n\r\n" . $body;
 
     if (($m['mode'] ?? 'file') !== 'smtp') {
-        $dir = __DIR__ . '/../_data/mails';
+        $dir = data_dir() . '/mails';
         if (!is_dir($dir)) { mkdir($dir, 0700, true); }
         $name = date('Ymd-His') . '-' . preg_replace('/[^a-z0-9]+/i', '_', $to) . '-' . bin2hex(random_bytes(3)) . '.eml';
         file_put_contents("$dir/$name", $message);

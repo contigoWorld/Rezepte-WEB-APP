@@ -3,18 +3,18 @@
   EAT SMART. AGE SLOW. – Winter-Edition (Atelier for Food)
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten.
 
-  Geschenkkarte als PDF (A5 quer), ohne Zusatzbibliothek.
-  Hintergrund ist das gestaltete Motiv api/assets/geschenkkarte.jpg (ohne Code, erzeugt aus
-  _tools/geschenkkarte-vorlage.html). Darauf werden Code und Einlöse-Adresse als Text gesetzt.
+  Geschenkkarte als PDF, DIN lang quer (210 x 99 mm), zwei Seiten, ohne Zusatzbibliothek.
+  Seite 1 ist das Motiv api/assets/geschenkkarte-<edition>-vorne.jpg, Seite 2 -hinten.jpg (beide ohne Code,
+  erzeugt aus _tools/geschenkkarte-vorlage.html). Auf Seite 2 werden Code und Einlöse-Adresse als Text gesetzt.
 */
 declare(strict_types=1);
 
-const GC_W = 595.28;   // A5 quer, Breite in pt
-const GC_H = 419.53;   // Höhe in pt
-// Mittelpunkt der rechten Hälfte und Grundlinien (in pt von oben), passend zur Vorlage.
-const GC_CX = 446.46;
-const GC_CODE_Y = 301.0;
-const GC_URL_Y  = 353.0;
+const GC_W = 595.28;   // DIN lang quer, Breite in pt
+const GC_H = 280.63;   // Höhe in pt
+// Mitte der linken Spalte der Rückseite und Grundlinien (in pt von oben), passend zur Vorlage.
+const GC_CX = 160.0;
+const GC_CODE_Y = 143.4;
+const GC_URL_Y  = 193.0;
 
 function gc_helvetica_width(string $s, float $size, float $tracking): float
 {
@@ -41,26 +41,39 @@ function gc_text(string $s, string $font, float $size, float $tracking, float $c
     return sprintf("BT /%s %.2F Tf %.2F Tc %s rg %.2F %.2F Td (%s) Tj ET\n", $font, $size, $tracking, $rgb, $x, $y, $esc);
 }
 
-function giftcard_pdf(string $code): string
+function giftcard_pdf(string $code, string $edition): string
 {
-    $jpg = file_get_contents(__DIR__ . '/../assets/geschenkkarte.jpg');
-    $info = getimagesizefromstring($jpg);
-    [$iw, $ih] = [$info[0], $info[1]];
+    // Je Edition zwei eigene Motive: assets/geschenkkarte-<edition>-vorne.jpg und -hinten.jpg
+    $imgs = [];
+    foreach (['vorne', 'hinten'] as $side) {
+        $jpg = file_get_contents(__DIR__ . '/../assets/geschenkkarte-' . $edition . '-' . $side . '.jpg');
+        $info = getimagesizefromstring($jpg);
+        $imgs[] = [$jpg, $info[0], $info[1]];
+    }
+    $host = preg_replace('#^https?://#', '', edition_url($edition));
+    $bg = sprintf("q %.2F 0 0 %.2F 0 0 cm /Im1 Do Q\n", GC_W, GC_H);
+    $contents = [
+        $bg,
+        $bg . gc_text($code, 'F1', 13.5, 1.6, GC_CX, GC_CODE_Y, '0.953 0.914 0.894')
+            . gc_text($host . '/einloesen.html', 'F1', 7.5, 0.4, GC_CX, GC_URL_Y, '0.816 0.722 0.659'),
+    ];
 
-    $host = preg_replace('#^https?://#', '', rtrim((string) cfg('base_url'), '/'));
-    $content = sprintf("q %.2F 0 0 %.2F 0 0 cm /Im1 Do Q\n", GC_W, GC_H)
-        . gc_text($code, 'F1', 13.5, 1.6, GC_CX, GC_CODE_Y, '0.953 0.914 0.894')
-        . gc_text($host . '/einloesen.html', 'F2', 7.5, 0.4, GC_CX, GC_URL_Y, '0.816 0.722 0.659');
-
+    // 1 Katalog, 2 Seiten, 3 Schrift, 4 Info, dann je Seite: Seite, Inhalt, Bild
     $objs = [];
     $objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
-    $objs[2] = '<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
-    $objs[3] = sprintf('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2F %.2F] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /XObject << /Im1 7 0 R >> >> /Contents 4 0 R >>', GC_W, GC_H);
-    $objs[4] = '<< /Length ' . strlen($content) . " >>\nstream\n" . $content . "endstream";
-    $objs[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-    $objs[6] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-    $objs[7] = "<< /Type /XObject /Subtype /Image /Width $iw /Height $ih /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " . strlen($jpg) . " >>\nstream\n" . $jpg . "\nendstream";
-    $objs[8] = '<< /Title (Geschenkkarte Winter-Edition) /Author (Atelier for Food) /Producer (Atelier for Food) >>';
+    $objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    $objs[4] = '<< /Title (Geschenkkarte) /Author (Atelier for Food) /Producer (Atelier for Food) >>';
+    $kids = [];
+    foreach ($contents as $i => $content) {
+        $p = 5 + $i * 3;
+        [$jpg, $iw, $ih] = $imgs[$i];
+        $kids[] = "$p 0 R";
+        $objs[$p] = sprintf('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2F %.2F] /Resources << /Font << /F1 3 0 R >> /XObject << /Im1 %d 0 R >> >> /Contents %d 0 R >>', GC_W, GC_H, $p + 2, $p + 1);
+        $objs[$p + 1] = '<< /Length ' . strlen($content) . " >>\nstream\n" . $content . "endstream";
+        $objs[$p + 2] = "<< /Type /XObject /Subtype /Image /Width $iw /Height $ih /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " . strlen($jpg) . " >>\nstream\n" . $jpg . "\nendstream";
+    }
+    $objs[2] = '<< /Type /Pages /Kids [' . implode(' ', $kids) . '] /Count ' . count($kids) . ' >>';
+    ksort($objs);
 
     $pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
     $offsets = [];
@@ -71,6 +84,6 @@ function giftcard_pdf(string $code): string
     $xref = strlen($pdf);
     $pdf .= "xref\n0 " . (count($objs) + 1) . "\n0000000000 65535 f \n";
     foreach ($offsets as $o) { $pdf .= sprintf("%010d 00000 n \n", $o); }
-    $pdf .= 'trailer << /Size ' . (count($objs) + 1) . " /Root 1 0 R /Info 8 0 R >>\nstartxref\n$xref\n%%EOF\n";
+    $pdf .= 'trailer << /Size ' . (count($objs) + 1) . " /Root 1 0 R /Info 4 0 R >>\nstartxref\n$xref\n%%EOF\n";
     return $pdf;
 }

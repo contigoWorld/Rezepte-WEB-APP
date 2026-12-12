@@ -4,7 +4,7 @@
   © 2026 Stefan Schlegel. Alle Rechte vorbehalten. Weitergabe oder Nutzung nur mit schriftlicher Zustimmung.
 */
 /* Service Worker: Offline-Modus. Seiten kommen online immer frisch vom Server (Tor), offline aus dem Cache. CORE = alle Seiten, CSS/JS, Icons und genutzte Bilder (Stand 19.11.2026). */
-const VERSION = 'atelier-book-20261211-v106-test';
+const VERSION = 'atelier-book-20261211-v108-winter-ordner';
 const CORE = [
  "./",
  "./index.html",
@@ -78,7 +78,6 @@ const CORE = [
  "./icons/icon-180.png",
  "./icons/icon-192.png",
  "./icons/icon-512.png",
- "./images/.DS_Store",
  "./images/abschluss-danke.jpg",
  "./images/cover.jpg",
  "./images/kapitel-1.jpg",

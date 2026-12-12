@@ -1,13 +1,25 @@
 <?php
 /*
-  Vorlage für die Konfiguration. Kopieren nach api/config.php und ausfüllen.
-  api/config.php liegt NICHT in Git (siehe .gitignore). Zugangsdaten nie ins Repo.
+  Vorlage für die Konfiguration.
+  Server (IONOS): als private/config.php ablegen, also NEBEN public/, nicht darin.
+  Lokal: als api/config.php (liegt nicht in Git). Zugangsdaten nie ins Repo.
 */
 return [
     // Öffentliche Adresse der Edition, ohne Schrägstrich am Ende.
-    // Lokal: http://localhost:8766 · Vorschau: https://vorschau.atelierforfood.de/winter
+    // Ohne Edition-Ordner. Lokal: http://localhost:8766 · Vorschau: https://vorschau.atelierforfood.de · Live: https://edition.atelierforfood.de
     'base_url' => 'http://localhost:8766',
 
+    // Editionen: Kürzel = Ordnername unter public/ (https://…/winter/). Ein Konto gilt für alle,
+    // freigeschaltet wird je Edition. storage_prefix: Vorsilbe der gespeicherten Daten im Browser
+    // (jede Edition braucht eine eigene; Winter behält „atelier-book:“).
+    'editions' => [
+        'winter' => [
+            'title'          => 'Winter-Edition',
+            'label'          => 'Winter · Edition 01',
+            'code_prefix'    => 'WINTER',
+            'storage_prefix' => 'atelier-book:',
+        ],
+    ],
     // Datenbank. Lokal SQLite (Datei außerhalb des Webordners empfohlen), auf IONOS MySQL.
     'db' => [
         'dsn'  => 'sqlite:' . __DIR__ . '/_data/edition.sqlite',
@@ -38,7 +50,7 @@ return [
     'session_days'  => 400,    // Wie lange ein Gerät angemeldet bleibt
     'max_devices'   => 2,
 
-    // Wohin der Hinweis „Edition erhalten" auf dem Tor führt (Verkaufsseite, noch offen).
+    // Verkaufsseite (derzeit nicht verlinkt).
     'shop_url' => 'https://www.atelierforfood.de',
 
     // Cookies nur über HTTPS senden. Lokal false, auf IONOS true.

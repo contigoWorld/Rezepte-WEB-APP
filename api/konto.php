@@ -1,8 +1,9 @@
 <?php
 /*
-  Zugang dieses Käufers.
-  GET: E-Mail, Vorname, angemeldete Geräte.
-  POST {action:"logout"}: dieses Gerät abmelden.
+  Konto dieses Geräts.
+  GET ?e=winter: E-Mail, Vorname, Editionen, angemeldete Geräte.
+                 401 = nicht angemeldet, 403 = angemeldet, aber diese Edition nicht freigeschaltet.
+  POST {action:"logout"}: dieses Gerät abmelden (für alle Editionen).
   POST {action:"remove", id}: ein anderes Gerät abmelden.
 */
 declare(strict_types=1);
@@ -29,6 +30,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     json_out(['error' => 'action'], 400);
 }
 
+$cid = (int) $s['customer_id'];
+$ed = edition_key($_GET['e'] ?? '');
+if ($ed && !has_edition($cid, $ed)) { json_out(['error' => 'edition', 'email' => $s['email']], 403); }
+
+$q = db()->prepare('SELECT edition FROM entitlements WHERE customer_id = ? AND revoked_at IS NULL ORDER BY created_at');
+$q->execute([$cid]);
+$eds = array_values(array_filter(array_map(function ($r) {
+    $k = edition_key($r['edition']);
+    return $k ? ['key' => $k, 'title' => edition($k)['title']] : null;
+}, $q->fetchAll())));
+
 $devices = array_map(function ($d) use ($s) {
     return [
         'id' => (int) $d['id'],
@@ -37,11 +49,12 @@ $devices = array_map(function ($d) use ($s) {
         'last' => (int) $d['last_seen_at'],
         'current' => (int) $d['id'] === (int) $s['device_id'],
     ];
-}, active_devices((int) $s['customer_id']));
+}, active_devices($cid));
 
 json_out([
     'email' => $s['email'],
     'firstname' => $s['firstname'],
+    'editions' => $eds,
     'devices' => $devices,
     'max' => (int) cfg('max_devices'),
 ]);

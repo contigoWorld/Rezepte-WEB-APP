@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   var page = document.body.getAttribute('data-zugang');
+  // Die Edition steht im ersten Teil der Adresse (/winter/…); die Endpunkte sind für alle Editionen gemeinsam unter /api/.
+  var ED = location.pathname.split('/')[1] || 'winter';
+  var API = '/api/';
 
   function post(url, data) {
     return fetch(url, {
@@ -29,7 +32,7 @@
       p.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('atelier-book') === 0; }).map(function (k) { return caches.delete(k); })); }));
     }
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      p.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+      p.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.filter(function (r) { return r.scope.indexOf('/' + ED + '/') !== -1; }).map(function (r) { return r.unregister(); })); }));
     }
     return Promise.all(p).catch(function () {});
   }
@@ -42,18 +45,25 @@
 
   if (page === 'tor') {
     // Schon angemeldet? Dann direkt in die Edition.
-    fetch('api/konto.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
-      if (r.ok) { location.replace('index.html'); } else if (r.status === 401) { forgetOffline(); }
-    }).catch(function () {});
-
     var form = document.querySelector('[data-form="login"]');
     var msg = form.querySelector('.gate__msg');
+    fetch(API + 'konto.php?e=' + ED, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
+      if (r.ok) { location.replace('index.html'); return; }
+      if (r.status === 401) { forgetOffline(); return; }
+      if (r.status === 403) {
+        // Angemeldet, aber diese Edition gehört (noch) nicht zum Konto.
+        return r.json().then(function (d) {
+          if (d.email) { form.email.value = d.email; }
+          say(msg, 'Du bist angemeldet, aber diese Edition ist für deine Adresse nicht freigeschaltet. Hast du sie mit einer anderen Adresse gekauft? Dann gib diese hier ein.');
+        });
+      }
+    }).catch(function () {});
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = form.email.value.trim();
       if (!validEmail(email)) { say(msg, 'Bitte gib eine gültige E-Mail-Adresse ein.'); form.email.focus(); return; }
       setBusy(form, true); say(msg, '');
-      post('api/login.php', { email: email }).then(function (d) {
+      post(API + 'login.php', { email: email, edition: ED }).then(function (d) {
         if (d.ok) {
           say(msg, 'Schau in dein Postfach: Wir haben dir eine E-Mail mit dem Knopf „Edition öffnen“ geschickt. Kommt nichts an, prüfe bitte den Spam-Ordner und ob es die Adresse ist, mit der du gekauft hast.', true);
         } else if (d.error === 'rate') {
@@ -72,7 +82,7 @@
     var rmsg = rf.querySelector('.gate__msg');
     var codeIn = rf.code;
     var fromHash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
-    if (/^WINTER/i.test(fromHash)) { codeIn.value = fromHash.toUpperCase(); }
+    if (/^[A-Z]+-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/i.test(fromHash)) { codeIn.value = fromHash.toUpperCase(); }
     codeIn.addEventListener('input', function () {
       var start = codeIn.selectionStart, before = codeIn.value.length;
       codeIn.value = codeIn.value.toUpperCase();
@@ -84,7 +94,7 @@
       if (code.replace(/[^A-Za-z0-9]/g, '').length < 8) { say(rmsg, 'Bitte gib den Geschenkcode von der Karte ein.'); codeIn.focus(); return; }
       if (!validEmail(email)) { say(rmsg, 'Bitte gib eine gültige E-Mail-Adresse ein.'); rf.email.focus(); return; }
       setBusy(rf, true); say(rmsg, '');
-      post('api/einloesen.php', { code: code, email: email }).then(function (d) {
+      post(API + 'einloesen.php', { code: code, email: email, edition: ED }).then(function (d) {
         if (d.ok) {
           say(rmsg, 'Eingelöst. Wir haben dir eine E-Mail an ' + email + ' geschickt. Tippe darin auf „Edition öffnen“.', true);
           rf.reset();
@@ -93,7 +103,7 @@
         } else if (d.error === 'used') {
           say(rmsg, 'Dieser Geschenkcode wurde bereits eingelöst.');
         } else if (d.error === 'has_access') {
-          say(rmsg, 'Zu dieser Adresse gehört schon eine Edition. Melde dich einfach an; der Code bleibt gültig und kann weitergeschenkt werden.');
+          say(rmsg, 'Zu dieser Adresse gehört diese Edition schon. Melde dich einfach an; der Code bleibt gültig und kann weitergeschenkt werden.');
         } else if (d.error === 'rate') {
           say(rmsg, 'Zu viele Versuche. Bitte versuche es in einer Stunde noch einmal.');
         } else {
@@ -113,8 +123,8 @@
     var fmt = function (s) { return new Date(s * 1000).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }); };
 
     function load() {
-      return fetch('api/konto.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
-        if (r.status === 401) { location.replace('tor.html'); throw new Error('auth'); }
+      return fetch(API + 'konto.php?e=' + ED, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
+        if (r.status === 401 || r.status === 403) { location.replace('tor.html'); throw new Error('auth'); }
         return r.json();
       }).then(function (d) {
         who.textContent = (d.firstname ? d.firstname + ', ' : '') + 'angemeldet als ' + d.email;
@@ -132,7 +142,7 @@
             b.type = 'button'; b.className = 'tool'; b.textContent = 'Abmelden';
             b.addEventListener('click', function () {
               b.disabled = true;
-              post('api/konto.php', { action: 'remove', id: dev.id }).then(load);
+              post(API + 'konto.php', { action: 'remove', id: dev.id }).then(load);
             });
             li.appendChild(b);
           }
@@ -154,7 +164,7 @@
       var btn = e.currentTarget;
       btn.disabled = true;
       var flush = window.AtelierSync && window.AtelierSync.pending() ? window.AtelierSync.sync() : Promise.resolve();
-      flush.then(function () { return post('api/konto.php', { action: 'logout' }); }).then(function (d) {
+      flush.then(function () { return post(API + 'konto.php', { action: 'logout' }); }).then(function (d) {
         if (!d.ok) { throw new Error('logout'); }
         if (window.AtelierSync) { window.AtelierSync.reset(); }
         return forgetOffline();

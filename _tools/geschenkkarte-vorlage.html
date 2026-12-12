@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <!--
-  Vorlage für das Hintergrundmotiv der Geschenkkarte (A5 quer).
-  1 pt im PDF = 2 px hier. Code und Einlöse-Adresse setzt api/lib/giftcard.php als Text darauf
-  (Code-Grundlinie 600 px, Adresse 704 px von oben, Mitte der rechten Hälfte bei x = 893 px).
-  Erzeugen: _tools/geschenkkarte-rendern.sh
+  Vorlage für die Geschenkkarte, DIN lang quer (210 x 99 mm), Vorder- und Rückseite.
+  Aufruf mit ?s=vorne oder ?s=hinten. 1 pt im PDF = 2 px hier (1191 x 561 px).
+  Code und Einlöse-Adresse setzt api/lib/giftcard.php als Text auf die Rückseite:
+  Mitte der linken Spalte x = 320 px, Code-Grundlinie 289 px, Adresse 386 px von oben.
+  Erzeugen: bash _tools/geschenkkarte-rendern.sh
 -->
 <html lang="de">
 <head>
@@ -11,40 +12,76 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   html, body { margin: 0; padding: 0; }
-  body { width: 1190px; height: 839px; overflow: hidden; background: #28111d; }
-  .card { position: relative; width: 1190px; height: 839px; display: flex; }
-  .photo { width: 595px; height: 839px; overflow: hidden; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; filter: brightness(.92); }
-  .panel { position: relative; width: 595px; height: 839px; color: #f3e9e4; text-align: center; }
-  .abs { position: absolute; left: 0; right: 0; }
-  .title { top: 86px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 46px; letter-spacing: .08em; line-height: 1.05; }
-  .edition { top: 210px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: .34em; text-transform: uppercase; color: #d0b8a8; }
-  .script { top: 262px; font-family: 'Great Vibes', cursive; font-size: 58px; color: #f3e9e4; }
-  .lines { top: 378px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; color: #d0b8a8; }
-  .line { display: flex; align-items: flex-end; justify-content: center; gap: 16px; margin-bottom: 34px; }
-  .line span:last-child { display: inline-block; width: 300px; border-bottom: 1px solid rgba(208,184,168,.55); height: 22px; }
-  .label { top: 524px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: .34em; text-transform: uppercase; color: #d0b8a8; }
-  .frame { top: 552px; left: 113px; right: 113px; height: 76px; border: 1px solid rgba(208,184,168,.55); }
-  .redeem { top: 668px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: #d0b8a8; }
-  .author { top: 762px; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 26px; letter-spacing: .12em; color: #f3e9e4; }
+  body { width: 1191px; height: 561px; overflow: hidden; background: #28111d; color: #f3e9e4; }
+  .side { position: relative; width: 1191px; height: 561px; overflow: hidden; display: none; }
+  body.vorne .vorne, body.hinten .hinten { display: block; }
+
+  /* Vorderseite: wie das Cover der App */
+  .vorne img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .vorne::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, rgba(18,18,18,.18) 0%, rgba(18,18,18,.74) 100%); }
+  .vorne .content { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .vorne h1 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 76px; line-height: 1.04; letter-spacing: .02em; color: #efe3d6; text-shadow: 0 2px 36px rgba(0,0,0,.5); }
+  .vorne .edition { margin-top: 20px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 15px; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.8); text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+  .vorne .gutschein { font-family: 'Great Vibes', cursive; font-size: 112px; line-height: 1.2; color: #f3e9e4; text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+  .vorne .author { position: absolute; left: 0; right: 0; bottom: 46px; z-index: 2; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 27px; letter-spacing: .22em; color: #efe3d6; text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+
+  /* Rückseite */
+  .hinten { background: radial-gradient(ellipse at 30% 40%, #3a1a2a 0%, #28111d 70%); }
+  .abs { position: absolute; }
+  .left { left: 0; width: 640px; text-align: center; }
+  .script { top: 46px; font-family: 'Great Vibes', cursive; font-size: 48px; color: #f3e9e4; }
+  .fuer { top: 150px; display: flex; justify-content: center; align-items: flex-end; gap: 16px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 14px; letter-spacing: .3em; text-transform: uppercase; color: #d0b8a8; }
+  .fuer span:last-child { display: inline-block; width: 300px; height: 20px; border-bottom: 1px solid rgba(208,184,168,.55); }
+  .label { top: 218px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: .34em; text-transform: uppercase; color: #d0b8a8; }
+  .frame { top: 244px; left: 110px; width: 420px; height: 66px; border: 1px solid rgba(208,184,168,.6); box-sizing: border-box; }
+  .redeem { top: 344px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #d0b8a8; }
+  .brand { top: 458px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; letter-spacing: .14em; color: #efe3d6; }
+  .brand small { display: block; margin-top: 6px; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: #b89f90; }
+
+  .rule { left: 640px; top: 64px; width: 1px; height: 433px; background: rgba(208,184,168,.35); }
+
+  .right { left: 700px; width: 430px; font-family: 'Montserrat', sans-serif; font-weight: 300; color: #e8dcd4; }
+  .h { font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #d0b8a8; }
+  .steps { top: 64px; }
+  .steps ol { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 38px; margin-bottom: 12px; font-size: 15px; line-height: 1.5; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -11px; font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #d0b8a8; }
+  .inside { top: 276px; }
+  .inside p { margin: 16px 0 0; font-size: 15px; line-height: 1.6; }
+  .inside em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #f3e9e4; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="photo"><img src="../images/cover.jpg" alt=""></div>
-    <div class="panel">
-      <div class="abs title">EAT SMART.<br>AGE SLOW.</div>
-      <div class="abs edition">Winter &middot; Edition 01</div>
-      <div class="abs script">Ein Geschenk für dich</div>
-      <div class="abs lines">
-        <div class="line"><span>Für</span><span></span></div>
-        <div class="line"><span>Von</span><span></span></div>
-      </div>
-      <div class="abs label">Dein Geschenkcode</div>
-      <div class="abs frame"></div>
-      <div class="abs redeem">Einlösen unter</div>
-      <div class="abs author">Martina Caldi</div>
+  <div class="side vorne">
+    <img src="../images/cover.jpg" alt="">
+    <div class="content">
+      <div class="gutschein">Geschenkgutschein</div>
     </div>
   </div>
+
+  <div class="side hinten">
+    <div class="abs left script">Deine Rezeptedition „Winter“</div>
+    <div class="abs left fuer"><span>Für</span><span></span></div>
+    <div class="abs left label">Dein Geschenkcode</div>
+    <div class="abs frame"></div>
+    <div class="abs left redeem">Einlösen unter</div>
+    <div class="abs left brand">EAT SMART. AGE SLOW.<small>Winter &middot; Edition 01 &middot; Martina Caldi</small></div>
+
+    <div class="abs rule"></div>
+
+    <div class="abs right steps">
+      <div class="h">So kommst du zu deinem Geschenk</div>
+      <ol>
+        <li>Die Adresse links im Browser öffnen.</li>
+        <li>Den Geschenkcode und deine E-Mail-Adresse eingeben.</li>
+        <li>In der E-Mail auf „Edition öffnen“ tippen. Fertig.</li>
+      </ol>
+    </div>
+    <div class="abs right inside">
+      <div class="h">Was dich erwartet</div>
+      <p><em>30 handverlesene Rezepte</em> der Longevity-Expertin Martina&nbsp;Caldi. Vier Kapitel, von Frische &amp; Klarheit bis zu Süßen Momenten. Dazu Wochenplan, Einkaufsliste, Vorratsküche und Lexikon. Auf Handy, Tablet und Computer, auch offline.</p>
+    </div>
+  </div>
+<script>document.body.className = new URLSearchParams(location.search).get('s') || 'vorne';</script>
 </body>
 </html>

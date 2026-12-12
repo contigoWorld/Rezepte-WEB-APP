@@ -1,14 +1,14 @@
 <?php
 /*
   Verwaltung für Stefan, bis alfima angebunden ist (und danach für Ausnahmen):
-  Käufer freischalten, Geschenkkarte erzeugen, Zugang oder Geschenk sperren.
-  Schutz: admin_key aus api/config.php.
+  Edition freischalten, Geschenkkarte erzeugen, Edition oder Geschenk sperren.
+  Schutz: admin_key aus der Konfiguration (private/config.php).
 */
 declare(strict_types=1);
 require __DIR__ . '/lib/bootstrap.php';
 
 session_name('afv');
-session_set_cookie_params(['path' => cookie_path() . 'api/', 'secure' => (bool) cfg('secure_cookies'),
+session_set_cookie_params(['path' => '/api/', 'secure' => (bool) cfg('secure_cookies'),
                            'httponly' => true, 'samesite' => 'Strict']);
 session_start();
 header('X-Robots-Tag: noindex');
@@ -36,6 +36,8 @@ if (empty($_SESSION['ok'])) {
 }
 
 $csrf = $_SESSION['csrf'];
+$ed = edition_key($_POST['edition'] ?? '') ?: first_edition();
+$edTitle = edition($ed)['title'];
 $act = $post ? (string) ($_POST['act'] ?? '') : '';
 if ($act !== '' && !hash_equals($csrf, (string) ($_POST['csrf'] ?? ''))) { $act = ''; $msg = 'Formular abgelaufen, bitte neu laden.'; }
 
@@ -44,50 +46,60 @@ try {
         $email = norm_email((string) $_POST['email']);
         if (!valid_email($email)) { throw new RuntimeException('E-Mail-Adresse ungültig.'); }
         $first = trim((string) ($_POST['firstname'] ?? '')) ?: null;
-        $id = upsert_customer($email, ['firstname' => $first, 'source' => 'manual']);
-        if (!empty($_POST['mail'])) { send_login_link(find_customer($email), 'welcome'); }
-        $msg = "Freigeschaltet: $email" . (!empty($_POST['mail']) ? ' (Willkommens-Mail verschickt)' : '');
+        $id = upsert_customer($email, $first);
+        grant_edition($id, $ed, ['source' => 'manual']);
+        if (!empty($_POST['mail'])) { send_login_link(customer_by_id($id), $ed, 'welcome'); }
+        $msg = "$edTitle freigeschaltet: $email" . (!empty($_POST['mail']) ? ' (Willkommens-Mail verschickt)' : '');
     } elseif ($act === 'gift') {
         $email = norm_email((string) $_POST['email']);
         if (!valid_email($email)) { throw new RuntimeException('E-Mail-Adresse ungültig.'); }
         $name = trim((string) ($_POST['name'] ?? '')) ?: null;
-        $g = create_gift($email, ['buyer_name' => $name]);
-        if (!empty($_POST['mail'])) { send_gift_mail($email, $name, $g['code']); }
+        $g = create_gift($ed, $email, ['buyer_name' => $name]);
+        if (!empty($_POST['mail'])) { send_gift_mail($ed, $email, $name, $g['code']); }
         if (!empty($_POST['pdf'])) {
             require_once __DIR__ . '/lib/giftcard.php';
             header('Content-Type: application/pdf');
             header('Content-Disposition: attachment; filename="Geschenkkarte-' . $g['code'] . '.pdf"');
-            echo giftcard_pdf($g['code']);
+            echo giftcard_pdf($g['code'], $ed);
             exit;
         }
         $msg = "Geschenkcode erzeugt: {$g['code']}" . (!empty($_POST['mail']) ? " (Karte an $email verschickt)" : '');
     } elseif ($act === 'revoke') {
         $c = find_customer((string) $_POST['email']);
         if (!$c) { throw new RuntimeException('Kein Zugang mit dieser Adresse.'); }
-        revoke_customer((int) $c['id']);
-        $msg = 'Gesperrt: ' . $c['email'];
+        if (!revoke_edition((int) $c['id'], $ed)) { throw new RuntimeException("Diese Adresse hat die $edTitle nicht (oder sie ist schon gesperrt)."); }
+        $msg = "$edTitle gesperrt: " . $c['email'];
     } elseif ($act === 'revoke_gift') {
-        $code = norm_code((string) $_POST['code']);
+        $code = norm_code((string) $_POST['code'], $ed);
         $u = db()->prepare('UPDATE gifts SET status = \'revoked\' WHERE code = ? AND status = \'open\'');
         $u->execute([$code]);
-        $msg = $u->rowCount() ? "Geschenk gesperrt: $code" : 'Kein offener Code gefunden (schon eingelöst? Dann den Zugang sperren).';
+        $msg = $u->rowCount() ? "Geschenk gesperrt: $code" : 'Kein offener Code gefunden (schon eingelöst? Dann die Edition sperren).';
     }
 } catch (Throwable $ex) { $msg = 'Fehler: ' . $ex->getMessage(); }
 
-$count = fn(string $sql) => (int) db()->query($sql)->fetchColumn();
-$stats = sprintf('%d aktive Zugänge · %d gesperrt · %d Geschenke offen · %d eingelöst',
-    $count("SELECT COUNT(*) FROM customers WHERE status = 'active'"),
-    $count("SELECT COUNT(*) FROM customers WHERE status = 'revoked'"),
-    $count("SELECT COUNT(*) FROM gifts WHERE status = 'open'"),
-    $count("SELECT COUNT(*) FROM gifts WHERE status = 'redeemed'"));
+$stats = '';
+foreach (editions() as $k => $_) {
+    $count = function (string $sql) use ($k): int { $st = db()->prepare($sql); $st->execute([$k]); return (int) $st->fetchColumn(); };
+    $stats .= sprintf('<p class="gate__text">%s: %d freigeschaltet · %d gesperrt · %d Geschenke offen · %d eingelöst</p>',
+        e(edition($k)['title']),
+        $count("SELECT COUNT(*) FROM entitlements WHERE edition = ? AND revoked_at IS NULL"),
+        $count("SELECT COUNT(*) FROM entitlements WHERE edition = ? AND revoked_at IS NOT NULL"),
+        $count("SELECT COUNT(*) FROM gifts WHERE edition = ? AND status = 'open'"),
+        $count("SELECT COUNT(*) FROM gifts WHERE edition = ? AND status = 'redeemed'"));
+}
 
-$h = fn(string $a) => '<input type="hidden" name="act" value="' . $a . '"><input type="hidden" name="csrf" value="' . e($csrf) . '">';
+// Auswahl der Edition (bei nur einer Edition unsichtbar)
+$opts = '';
+foreach (editions() as $k => $_) { $opts .= '<option value="' . e($k) . '"' . ($k === $ed ? ' selected' : '') . '>' . e(edition($k)['title']) . '</option>'; }
+$sel = count(editions()) > 1 ? '<select class="gate__input" name="edition">' . $opts . '</select>'
+                              : '<input type="hidden" name="edition" value="' . e($ed) . '">';
+$h = fn(string $a) => '<input type="hidden" name="act" value="' . $a . '"><input type="hidden" name="csrf" value="' . e($csrf) . '">' . $sel;
 page('Verwaltung',
     '<h1 class="cover__title gate__title">Verwaltung</h1>'
-    . '<p class="gate__text">' . e($stats) . '</p>'
+    . $stats
     . ($msg ? '<p class="gate__msg">' . e($msg) . '</p>' : '')
     . '<form method="post" class="gate__form gate__box">' . $h('customer')
-    . '<p class="gate__label">Zugang freischalten</p>'
+    . '<p class="gate__label">Edition freischalten</p>'
     . '<input class="gate__input" type="email" name="email" placeholder="E-Mail-Adresse" required>'
     . '<input class="gate__input" type="text" name="firstname" placeholder="Vorname (optional)">'
     . '<label class="gate__check"><input type="checkbox" name="mail" value="1" checked> Willkommens-Mail mit Link schicken</label>'
@@ -100,11 +112,11 @@ page('Verwaltung',
     . '<label class="gate__check"><input type="checkbox" name="pdf" value="1"> PDF hier herunterladen</label>'
     . '<button class="cover__btn gate__btn" type="submit">Erzeugen</button></form>'
     . '<form method="post" class="gate__form gate__box">' . $h('revoke')
-    . '<p class="gate__label">Zugang sperren (z. B. nach Erstattung)</p>'
+    . '<p class="gate__label">Edition sperren (z. B. nach Erstattung)</p>'
     . '<input class="gate__input" type="email" name="email" placeholder="E-Mail-Adresse" required>'
     . '<button class="cover__btn gate__btn" type="submit">Sperren</button></form>'
     . '<form method="post" class="gate__form gate__box">' . $h('revoke_gift')
     . '<p class="gate__label">Geschenkcode sperren</p>'
-    . '<input class="gate__input" type="text" name="code" placeholder="WINTER-XXXX-XXXX" required>'
+    . '<input class="gate__input" type="text" name="code" placeholder="Geschenkcode" required>'
     . '<button class="cover__btn gate__btn" type="submit">Sperren</button></form>'
     . '<p class="gate__text"><a href="verwaltung.php?abmelden=1">Verwaltung verlassen</a></p>');

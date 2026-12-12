@@ -1,5 +1,13 @@
-# Nur die Endpunkte sind erreichbar; Konfiguration, Bibliothek, Daten und Vorlagen nicht.
+# Gemeinsame Endpunkte aller Editionen (public/api/).
+# Nur die Endpunkte sind erreichbar; Bibliothek, Vorlagen und lokale Dateien nicht.
+# Die Konfiguration liegt außerhalb von public (private/config.php).
 Options -Indexes
 RewriteEngine On
 RewriteRule ^(lib|_data|assets)(/|$) - [R=404,L]
 RewriteRule ^(config\.php|config\.example\.php|dev-router\.php)$ - [R=404,L]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

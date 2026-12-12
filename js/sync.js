@@ -16,8 +16,11 @@
 
   var PREFIX = 'atelier-book:';
   var SKIP = /^atelier-book:(theme|fs|installhint|timer)/;
-  var META = 'atelier-sync:t', DIRTY = 'atelier-sync:dirty', INIT = 'atelier-sync:init', RELOADED = 'atelier-sync:reloaded';
-  var API = (document.querySelector('[data-api-base]') ? document.querySelector('[data-api-base]').getAttribute('data-api-base') : '') + 'api/sync.php';
+  // Edition aus der Adresse (/winter/…); Verwaltungsdaten des Abgleichs je Edition getrennt.
+  var ED = location.pathname.split('/')[1] || 'winter';
+  var M = 'atelier-sync:' + ED + ':';
+  var META = M + 't', DIRTY = M + 'dirty', INIT = M + 'init', RELOADED = M + 'reloaded';
+  var API = '/api/sync.php?e=' + encodeURIComponent(ED);
 
   var proto = Storage.prototype, oSet = proto.setItem, oRem = proto.removeItem, oGet = proto.getItem;
   var applying = false;
@@ -96,7 +99,7 @@
       body: JSON.stringify({ items: items }),
       keepalive: !!(opts && opts.keepalive)
     }).then(function (r) {
-      if (r.status === 401) { throw new Error('auth'); }
+      if (r.status === 401 || r.status === 403) { throw new Error('auth'); }
       if (!r.ok) { throw new Error(String(r.status)); }
       return r.json();
     }).then(function (d) {
